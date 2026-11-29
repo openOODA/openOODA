@@ -1,6 +1,6 @@
 # 03 — Ownership, Memory Hardening & Capability Security
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`).
+> **Status:** Clean-break specification (`openOODA v3.3.0`).
 
 ## 1. Zero Ambient Authority (`CapReg64`)
 Every privileged operation requires an explicit borrowed capability token (`&CapKind`) threaded from `main` — functions cannot forge ambient authority.

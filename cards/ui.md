@@ -16,6 +16,7 @@
 
 3. **`ooda-interface` Declarative Scene Tree (1 `.oot` Scene -> 4 Surfaces)**:
    - **Surfaces**: One declarative `.oot` scene tree renders to four backends: `tui` (terminal), `gui` (Wayland desktop), `wui` (wearable), `vui` (vehicle/head-up).
+   - **HiDPI & Anti-Aliasing (`ooda-standard v2.26.0`)**: Negotiates `wp_fractional_scale_v1` (Q120) + `wp_viewporter` physical pixel buffers (`UiCanvas` physical `buf_w`/`buf_h` + `scale_120`, `OODA_UI_SCALE` integer fallback), 12-bit linear-light sRGB LUT alpha blending, capsule-SDF/rounded-rect AA strokes, Q8 bilinear image scaling, and TrueType SDF/supersampled glyph rasterization from `~/.openooda/cache/ooda-ui-{sans,mono}.ttf`.
    - **Bit Depth**: Selectable color depth `2/4/8/16/32/64/128/256/512`-bit per surface.
    - **Refresh**: Uncapped VRR rendering at `60/120/144/240/360/512+` Hz; apps declare a floor, the compositor schedules the ceiling.
    - **Accessibility (Mandatory)**: Every scene compiles a semantic accessibility tree bridged to the `ooda-portal a11y` bus, ships colorblind LUTs, and supports motor-assist and audio-radar profiles.

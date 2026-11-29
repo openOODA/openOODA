@@ -1,6 +1,6 @@
 # 02 — Types, Memory Layout & Generics (`.oo`)
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`). Items marked `[Target: Phase 1]` replace legacy compiler restrictions with zero backwards-compatibility shims.
+> **Status:** Clean-break specification (`openOODA v3.3.0`). Items marked `[Target: Phase 1]` replace legacy compiler restrictions with zero backwards-compatibility shims.
 
 ## 1. Primitive Types
 - Signed integers: `i8`, `i16`, `i32`, `i64` (alias `Int`), `isize` `[Target: Phase 1]`.

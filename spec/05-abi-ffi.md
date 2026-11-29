@@ -1,6 +1,6 @@
 # 05 — Calling Conventions, C FFI & Native OS ABI
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`).
+> **Status:** Clean-break specification (`openOODA v3.3.0`).
 
 ## 1. Explicit Foreign Function Interface (`extern "C"`) `[Target: Phase 1]`
 - Foreign symbols are declared explicitly with `extern "C" fn name(arg: Type, ...) -> Ret;` and require `&FfiCap` to call (unless internal runtime substrate).

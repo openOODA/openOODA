@@ -1,6 +1,6 @@
 # 04 — Concurrency, Threads & Synchronization
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`; target implementation in Phase 2 MIR + Phase 3 `ooda-runtime`).
+> **Status:** Clean-break specification (`openOODA v3.3.0`; target implementation in Phase 2 MIR + Phase 3 `ooda-runtime`).
 
 ## 1. Capability-Gated OS Threads
 - Spawning or joining OS threads requires an explicit `&ThreadCap` token (`oo_thread_spawn` / `oo_thread_join`).

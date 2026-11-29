@@ -1,6 +1,6 @@
 # 06 — Zero-Dependency Native Toolchain & Fixed-Point Self-Hosting
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`; native multi-arch backends & `PATH=""` gate targeted in Phase 4 of [`ROADMAP.md`](../ROADMAP.md)).
+> **Status:** Clean-break specification (`openOODA v3.3.0`; native multi-arch backends & `PATH=""` gate targeted in Phase 4 of [`ROADMAP.md`](../ROADMAP.md)).
 
 ## 1. Zero-External-Dependency Mandate (`PATH=""`)
 The completed `@openOODA-core` toolchain compiles, links, strips, archives, tests, and self-hosts **with zero non-OODA tools** (`PATH=""` — no `clang`, `gcc`, `llvm`, `lld`, `ld`, `as`, `ar`, `strip`, `readelf`, GNU `make`, `xargs`, `bash`, or GNU coreutils).

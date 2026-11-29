@@ -1,6 +1,6 @@
 # 01 — Lexical Grammar & Surface Syntax (`.oo`)
 
-> **Status:** Clean-break specification (`openOODA v3.2.0`). Sections marked `[Target: Phase 1]` become active in Phase 1 of [`ROADMAP.md`](../ROADMAP.md) without backwards-compatibility shims.
+> **Status:** Clean-break specification (`openOODA v3.3.0`). Sections marked `[Target: Phase 1]` become active in Phase 1 of [`ROADMAP.md`](../ROADMAP.md) without backwards-compatibility shims.
 
 ## 1. Source Units & Comments
 - UTF-8 plain text; **tabs are forbidden** (`0x09` is rejected by `ooda-verify`).
