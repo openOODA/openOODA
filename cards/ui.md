@@ -4,7 +4,7 @@
    - **7 Classic Presets**: `ooda` (flagship Option-B palette, `ooda-dark` alias), `minimax` (default studio slate), `1982` (retro CRT amber/green phosphor), `nord`, `dracula`, `cyberpunk`, `plain`.
    - **12 Monthly + 7 Holiday Presets** (auto-selected via RTC when `theme = auto` in `~/.openooda/theme.oot`):
      `frost` `amethyst` `thaw` `bloom` `meadow` `solstice` `mirage` `amber` `equinox` `ember` `hearth` `solitude` + `nova` `lantern` `sakura` `sol` `spooky` `harvest` `yule`.
-   - **Overrides**: `OODA_THEME=<name>`, `OODA_MODE=dark|light|auto`, `OODA_BORDER=round|sharp|double|ascii`, `NO_COLOR=1`.
+   - **Overrides**: `OODA_THEME=<name>`, `OODA_MODE=dark|light|auto`, `OODA_BORDER=round|sharp|double|ascii`, `OODA_MOTIF=auto|none|aurora|synthgrid|waves|cosmos|matrix|plasma|radar|crt`, `OODA_FX=off|subtle|arcade`, `OODA_MOTION=off|reduced|live`, `OODA_REDUCED_MOTION=1`, `PRIVACY_BLACKOUT=1`, `NO_COLOR=1`.
 
 2. **43 Canonical Semantic Tokens (Never Hardcode Raw ANSI/Hex in Apps/Tools!)**:
    - **UI (`8`)**: `ui_bg`, `ui_fg`, `ui_surface`, `ui_border`, `ui_border_accent`, `ui_muted`, `ui_dim`, `ui_accent`.
@@ -16,7 +16,8 @@
 
 3. **`ooda-interface` Declarative Scene Tree (1 `.oot` Scene -> 4 Surfaces)**:
    - **Surfaces**: One declarative `.oot` scene tree renders to four backends: `tui` (terminal), `gui` (Wayland desktop), `wui` (wearable), `vui` (vehicle/head-up).
-   - **HiDPI & Anti-Aliasing (`ooda-standard v2.26.0`)**: Negotiates `wp_fractional_scale_v1` (Q120) + `wp_viewporter` physical pixel buffers (`UiCanvas` physical `buf_w`/`buf_h` + `scale_120`, `OODA_UI_SCALE` integer fallback), 12-bit linear-light sRGB LUT alpha blending, capsule-SDF/rounded-rect AA strokes, Q8 bilinear image scaling, and TrueType SDF/supersampled glyph rasterization from `~/.openooda/cache/ooda-ui-{sans,mono}.ttf`.
+   - **HiDPI & Anti-Aliasing (`ooda-standard v2.27.0`)**: Negotiates `wp_fractional_scale_v1` (Q120) + `wp_viewporter` physical pixel buffers (`UiCanvas` physical `buf_w`/`buf_h` + `scale_120`, `OODA_UI_SCALE` integer fallback), 12-bit linear-light sRGB LUT alpha blending, capsule-SDF/rounded-rect AA strokes, Q8 bilinear image scaling, and TrueType SDF/supersampled glyph rasterization from `~/.openooda/cache/ooda-ui-{sans,mono}.ttf`.
+   - **Scene Motif / FX Tokens**: `ooda-theme v1.2.0` resolves theme-paired integer shaders (`aurora`, `synthgrid`, `waves`, `cosmos`, `matrix`, `plasma`, `radar`, `crt`), contrast-guarded background ramps (`ramp_lo`, `ramp_hi`), `fx` (`off|subtle|arcade`), and `motion` (`off|reduced|live`) across CLI/TUI, CSS (`--ooda-motif`/`--ooda-fx`/`--ooda-ramp-{lo,hi}`), and `~/.openooda/generated/ooda-screensaver.oot` (with `OODA_REDUCED_MOTION=1`, `PRIVACY_BLACKOUT=1`, and `NO_COLOR=1` clamps).
    - **Bit Depth**: Selectable color depth `2/4/8/16/32/64/128/256/512`-bit per surface.
    - **Refresh**: Uncapped VRR rendering at `60/120/144/240/360/512+` Hz; apps declare a floor, the compositor schedules the ceiling.
    - **Accessibility (Mandatory)**: Every scene compiles a semantic accessibility tree bridged to the `ooda-portal a11y` bus, ships colorblind LUTs, and supports motor-assist and audio-radar profiles.
@@ -29,6 +30,6 @@
 
 5. **CLI / TUI / Desktop / Mobile / Hardware RGB Surface Rules**:
    - **CLI / TUI (`ooda-theme`)**: Degrade gracefully from 24-bit TrueColor -> 256 -> 16 -> `NO_COLOR`; support `--json` for machine output; use `ooda-theme` subcommands (`table`, `dialog`, `prompt`, `progress`, `figure`, `glyph`, `mascot`).
-   - **Desktop (`@openOODA-system`) & Mobile Touch**: Require `WindowCap`/`FrameCap`; support responsive layout down to mobile viewports, `ooda-panel osk` virtual keyboard (+ agent HUD), `ooda-compositor gesture`/`autorotate`, `ooda-screensaver` (51-scene screensaver & locker), and `ooda-portal a11y` accessibility tree.
+   - **Desktop (`@openOODA-system`) & Mobile Touch**: Require `WindowCap`/`FrameCap`; support responsive layout down to mobile viewports, `ooda-panel osk` virtual keyboard (+ agent HUD), `ooda-compositor gesture`/`autorotate`, `ooda-screensaver v5.14.0` (51-scene screensaver & locker with default `palette = "ooda-theme"` live palette sync, `active = "auto"` motif-scene mapping, and pure `#000000` / blackout preservation), and `ooda-portal a11y` accessibility tree.
    - **Desktop & Game Feedback UI**: COSMIC desktop apps MUST include `Help -> Send Feedback...` (`app_menu.oo` `modal_kind == 3` -> `fb_modal.oo`) with category chips (`Bug`/`UX`/`Idea`/`Praise`), rating `1..5`, live scrubbed `.oot` preview, `Save .oot`, and `Open Issue`/`Open Discussion`; games and custom canvases expose lightweight Pause Menu feedback without ambient caps.
    - **Hardware RGB Peripheral Sync (`ooda-hardware`)**: Syncs RGB keyboards, mice, chassis LEDs, and `/sys/class/leds` (`HidCap` + `UsbCap`) to the active `ooda-theme` palette (`ooda-hardware rgb sync`, `devices`, `effect static|breathe|wave|reactive|status`, `set <token|hex>`, `brightness`, `off`).
