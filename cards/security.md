@@ -11,5 +11,5 @@
 
 2. **Canonical Security Hosts (`@openOODA-core` & `@openOODA-system`)**:
    - **`ooda-container`**: Capability + Landlock + seccomp-BPF + cgroupv2 realm & sandbox containment (`run`, `landlock`, `seccomp`, `cgroup`, `limits`, `cap`, `policy`).
-   - **`ooda-sign`** (`@openOODA-core`): Post-quantum (`ML-KEM-768`, `ML-DSA-65`), Ed25519, X.509/mTLS, ZK proofs, hardware TPM2/SEV-SNP provenance, Stage0 256-byte `hex0` seed (`elf_init_array_cnt == 0`), Diverse Double-Compilation (`oo_ddc_seal_gated`), IMA, and Merkle audit logs (`sign`, `verify`, `keygen`, `token`, `ssl`, `pqc`, `zk`, `provenance`, `attest`, `seed`, `ddc`).
+   - **`ooda-sign`** (`@openOODA-core`): Post-quantum (`ML-KEM-1024`, `ML-DSA-87`, `SLH-DSA-256`, `LMS` SP 800-208, non-lattice hybrid KEMs), Ed25519, X.509/mTLS, ZK proofs, hardware TPM2/SEV-SNP provenance, Stage0 256-byte `hex0` seed (`elf_init_array_cnt == 0`), Diverse Double-Compilation (`oo_ddc_seal_gated`), IMA, CBOM/SBOM, and Merkle audit logs (`sign`, `verify`, `keygen`, `token`, `ssl`, `pqc`, `zk`, `provenance`, `attest`, `seed`, `ddc`).
    - **`ooda-vault`**: Hardware-sealed secret store (`TpmCap`), FIDO2, Shamir secret sharing, and verified zeroization (`shred`).
