@@ -1,6 +1,6 @@
 # layers.md — The 5-Organization Architecture Map (`ooda layers`)
 
-1. **Umbrella (`@openOODA` — `6` Repos + `.github` Org Profile)**: Constitutional governance & Quick Cards (`cards/`), `openOODA`, `catalog`, `challenge`, `fixer`, `install`, `website`.
+1. **Umbrella (`@openOODA` — `7` Repos + `.github` Org Profile)**: Constitutional governance & Quick Cards (`cards/`), `openOODA`, `catalog`, `challenge`, `fixer`, `install`, `judge`, `website`.
 2. **`@openOODA-core` (Toolchain, Runtime, Interface & Signing — `11` Packages)**:
    - Toolchain (`8`): `ooda` (master CLI + build/format/binary), `ooda-compiler` (`.oo` compiler incl. `--target x86_64-openooda`), `ooda-runtime` (`libooda-runtime*.a` via `OODA_RUNTIME_ROOT`), `ooda-standard` (standard library), `ooda-package` (package solver), `ooda-language` (LSP), `ooda-bridge` (MCP broker), `ooda-verify` (8-hat verifier & debugger).
    - Foundations (`3`): `ooda-interface` (multi-surface scenes), `ooda-sign` (PQC/Ed25519/mTLS/ZK + TPM2/SEV-SNP/DDC/Merkle provenance), `ooda-version` (workspace & release versions).
@@ -12,4 +12,4 @@
    - `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
 5. **`@openOODA-games` (Deterministic Game Engine & Native Games — `9` Packages)**:
    - `ooda-engine`, `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-island`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel`.
-6. **Fleet Census**: `68` product packages (`11` core + `29` system + `19` apps + `9` games) + `6` `@openOODA` umbrella repos = `74` product+platform repos; plus `5` `.github` org-profile repos = `79` total repos across the 5 canonical organizations.
+6. **Fleet Census**: `68` product packages (`11` core + `29` system + `19` apps + `9` games) + `7` `@openOODA` umbrella repos = `75` product+platform repos; plus `5` `.github` org-profile repos = `80` total repos across the 5 canonical organizations.

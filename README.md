@@ -14,4 +14,4 @@ All `openOODA-*` component repositories are private. File bugs, ideas, and secur
 - **Issues**: [github.com/openOODA/openOODA/issues](https://github.com/openOODA/openOODA/issues)
 - **Discussions**: [github.com/openOODA/openOODA/discussions](https://github.com/openOODA/openOODA/discussions)
 - **Private Security Advisories**: [github.com/openOODA/openOODA/security/advisories/new](https://github.com/openOODA/openOODA/security/advisories/new)
-- **Security Challenge**: [openooda.org/challenge](https://openooda.org/challenge) ([`openOODA/challenge`](https://github.com/openOODA/challenge) · [`openOODA/fixer`](https://github.com/openOODA/fixer))
+- **Security Challenge**: [openooda.org/challenge](https://openooda.org/challenge) ([`openOODA/challenge`](https://github.com/openOODA/challenge) · [`openOODA/judge`](https://github.com/openOODA/judge) · [`openOODA/fixer`](https://github.com/openOODA/fixer))
