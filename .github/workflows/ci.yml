@@ -37,13 +37,20 @@ jobs:
           test -f .gitattributes
           test -f .gitignore
           test -d cards
-          # Constitutional root: canonical 8-entry blueprint + VERSION + cards/ = exactly 10 entries
-          # (generated bin/ and dist/ are gitignored build artifacts, not constitutional entries).
-          n=$(find . -maxdepth 1 -mindepth 1 ! -name '.*' ! -name 'bin' ! -name 'dist' | wc -l)
-          test "$n" -eq 10 || { echo "ERR root entries=$n != 10"; exit 1; }
-          for e in AGENTS.md README.md VERSION Makefile ooda.pkg anchor.oo cards cli core tests; do
+          # Constitutional root: the 10 mandatory entries must exist; generated bin/ and
+          # dist/ are ignored, and only the documented companion entries may appear beside them.
+          mandatory="AGENTS.md README.md VERSION Makefile ooda.pkg anchor.oo cards cli core tests"
+          companions="LICENSE LEGACY.md ROADMAP.md SECURITY.md THREAT_MODEL.md TRADEMARKS.md spec"
+          for e in $mandatory; do
             test -e "$e" || { echo "ERR missing constitutional root entry $e"; exit 1; }
           done
+          find . -maxdepth 1 -mindepth 1 ! -name '.*' ! -name 'bin' ! -name 'dist' -printf '%f\n' |
+            while IFS= read -r e; do
+              case " $mandatory $companions " in
+                *" $e "*) ;;
+                *) echo "ERR unexpected root entry $e"; exit 1 ;;
+              esac
+            done
           # Exactly the 8 canonical Quick Cards, zero-bloat (~24-line) shape.
           test "$(ls cards/*.md | wc -l)" -eq 8
           for c in ooda layers spec rules ui security privacy defense; do
@@ -58,7 +65,7 @@ jobs:
           # The canonical card ships the mandatory ooda-standard reuse law.
           grep -q 'Always import `ooda-standard`' AGENTS.md || { echo "ERR AGENTS.md missing ooda-standard reuse law"; exit 1; }
           echo "version_tag=v$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
-          echo "[governance OK] 8 quick cards, 10-entry root, linguist + ooda-standard laws wired"
+          echo "[governance OK] 8 quick cards, constitutional root, linguist + ooda-standard laws wired"
 
   integration:
     needs: [verify]

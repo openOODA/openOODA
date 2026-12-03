@@ -32,7 +32,7 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | :--- | :---: | :---: | :--- |
 | **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
 | **Core** `@openOODA-core` | `11` | `12` | `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-interface`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version` + `.github` |
-| **System** `@openOODA-system` | `27` | `28` | Kernel & Hardware (`6`): `ooda-archive`, `ooda-boot`, `ooda-container`, `ooda-drivers`, `ooda-hardware`, `ooda-kernel`; Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data`, `ooda-database`, `ooda-filesystem`, `ooda-firewall`, `ooda-firmware`, `ooda-health`, `ooda-inference`; Network, Shell & Desktop (`12`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
+| **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-container`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`; Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data`, `ooda-database`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-inference`; Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
 | **Apps** `@openOODA-apps` | `19` | `20` | `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
 | **Games** `@openOODA-games` | `9` | `10` | `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-engine`, `ooda-island`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel` + `.github` |
 
@@ -60,7 +60,7 @@ repos across the 5 canonical organizations.
 - `core/card_check.oo` proves: all 8 cards exist with markdown titles and real content, `rules.md`
   documents all nine ladder rungs, `VERSION` parses as semver digits, and `layers.md` carries the
   exact census (`68`/`72`/`77`, `11`/`29`/`19`/`9` packages, all 5 organizations, `ooda-verify`).
-- `core/card_law.oo` proves: the constitutional 10-entry root exists, `AGENTS.md` opens with the
+- `core/card_law.oo` proves: the constitutional mandatory root exists with only allowlisted companions, `AGENTS.md` opens with the
   canonical constitutional title, and `README.md` links all eight cards.
 
 ## Syntax, Mandatory `ooda-standard` Reuse & Workflow

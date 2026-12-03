@@ -1,11 +1,11 @@
 // # openOODA Constitutional Law Checker — Census, Root, Title & Link Invariants
-// Logline: Prove layers.md carries the exact canonical census (66/70/75), the
-//          governance root holds ten constitutional entries, AGENTS.md opens with the
+// Logline: Prove layers.md carries the exact canonical census (68/72/77),
+//          governance root holds mandatory entries plus allowlisted companions, AGENTS.md opens with the
 //          canonical title, and README.md links all eight quick cards.
 // Setup: Explicit FsReadCap; bounded reads of layers.md, AGENTS.md, README.md + path probes.
 // Beats:
 //   1. card_census counts the eleven canonical-ecosystem needles inside layers.md.
-//   2. card_root_ok probes the constitutional root (8-entry blueprint + VERSION + cards/).
+//   2. card_root_ok probes the mandatory root and refuses unexpected non-dot companions.
 //   3. card_docs_ok requires the AGENTS title + all eight README card links; card_law_ok folds.
 
 pub fn card_census(src: String) -> Int {
@@ -15,7 +15,7 @@ pub fn card_census(src: String) -> Int {
         n = n + 1;
     }
     if str_contains(src,
-        "`@openOODA-system` (Kernel, Boot, Drivers, Daemons, Shell & Desktop — `27` Packages)") {
+        "`@openOODA-system` (Kernel, Boot, Drivers, Daemons, Shell & Desktop — `29` Packages)") {
         n = n + 1;
     }
     if str_contains(src, "`@openOODA-apps` (Flagship Native Applications — `19` Packages)") {
@@ -25,11 +25,11 @@ pub fn card_census(src: String) -> Int {
         "`@openOODA-games` (Deterministic Game Engine & Native Games — `9` Packages)") {
         n = n + 1;
     }
-    if str_contains(src, "`66` product packages (`11` core + `27` system + `19` apps + `9` games)") {
+    if str_contains(src, "`68` product packages (`11` core + `29` system + `19` apps + `9` games)") {
         n = n + 1;
     }
-    if str_contains(src, "`70` product+platform repos") { n = n + 1; }
-    if str_contains(src, "`75` total repos") { n = n + 1; }
+    if str_contains(src, "`72` product+platform repos") { n = n + 1; }
+    if str_contains(src, "`77` total repos") { n = n + 1; }
     if str_contains(src, "5 canonical organizations") { n = n + 1; }
     if str_contains(src, "ooda-verify") { n = n + 1; }
     if str_contains(src, "ooda-standard") { n = n + 1; }
@@ -62,12 +62,28 @@ pub fn card_link_set(src: String) -> Int {
     return n;
 }
 
+pub fn card_root_known(name: String) -> Bool {
+    let mandatory: String = " AGENTS.md README.md VERSION Makefile ooda.pkg anchor.oo cards cli core tests ";
+    let companions: String = " LICENSE LEGACY.md ROADMAP.md SECURITY.md THREAT_MODEL.md TRADEMARKS.md spec ";
+    return str_contains(mandatory, " " + name + " ") ||
+        str_contains(companions, " " + name + " ");
+}
+
 pub fn card_root_ok(fs: &FsReadCap) -> Bool {
     if !path_exists(fs, "AGENTS.md") || !path_exists(fs, "README.md") { return false; }
     if !path_exists(fs, "VERSION") || !path_exists(fs, "Makefile") { return false; }
     if !path_exists(fs, "ooda.pkg") || !path_exists(fs, "anchor.oo") { return false; }
     if !path_exists(fs, "cards") || !path_exists(fs, "cli") { return false; }
     if !path_exists(fs, "core") || !path_exists(fs, "tests") { return false; }
+    let entries: List[String] = oo_fs_read_dir(fs, ".");
+    let mut i: Int = 0;
+    while i < list_len(entries) {
+        let name: String = list_get(entries, i);
+        i = i + 1;
+        let meta: Bool = name == "." || name == ".." || str_starts_with(name, ".");
+        let generated: Bool = name == "bin" || name == "dist";
+        if !meta && !generated && !card_root_known(name) { return false; }
+    }
     return true;
 }
 
