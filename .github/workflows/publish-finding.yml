@@ -1,0 +1,85 @@
+name: publish-finding
+
+# Maintainer-dispatched publication of one reviewed correctness finding.
+#
+# Setup (provisioning, not performed by this workflow):
+# - Environment `finding-publication` on the default branch with required
+#   reviewers and "prevent self review" enabled.
+# - Environment secret `FINDING_APP_PRIVATE_KEY` and environment variable
+#   `FINDING_APP_ID` for a GitHub App installed only on openOODA/openOODA
+#   with Issues read/write.
+#
+# The payload is data: it is validated in a no-write job, passed through the
+# environment as an env var, and never interpolated into a shell or executed.
+# Sensitive reproductions are not queued. GitHub's dispatch input budget is
+# 65,535 chars; the repro is independently capped at 64 KiB by the validator.
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'Reviewed finding JSON: title, manifest, repro, expected, actual, steps, opt_out'
+        required: true
+        type: string
+      publish:
+        description: 'I attest this report is reviewed, shareable, and licensed Apache-2.0; create the public issue.'
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      fingerprint: ${{ steps.report.outputs.fingerprint }}
+    steps:
+      - name: Checkout the trusted event commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate payload (dry run, sanitized summary only)
+        id: report
+        env:
+          FINDING_PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/publish_finding.py validate > .finding-summary
+          grep '^fingerprint=' .finding-summary >> "$GITHUB_OUTPUT"
+          cat .finding-summary
+
+  publish:
+    needs: validate
+    if: inputs.publish && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: finding-publication
+    concurrency:
+      group: finding-${{ needs.validate.outputs.fingerprint }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the trusted event commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Mint the finding app token (openOODA/openOODA issues only)
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.FINDING_APP_ID }}
+          private-key: ${{ secrets.FINDING_APP_PRIVATE_KEY }}
+          owner: openOODA
+          repositories: openOODA
+          permission-issues: write
+      - name: Publish the approved finding
+        env:
+          FINDING_PAYLOAD: ${{ inputs.payload }}
+          FINDING_FINGERPRINT: ${{ needs.validate.outputs.fingerprint }}
+          FINDING_TOKEN: ${{ steps.app-token.outputs.token }}
+          FINDING_APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: python3 .github/scripts/publish_finding.py publish

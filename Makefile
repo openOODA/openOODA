@@ -7,7 +7,7 @@ BIN := bin/openooda
 TESTBIN := bin/test_functional
 TESTBIN2 := bin/test_refusal
 REPO_NAME := openooda
-VER := 3.4.0
+VER := 3.4.1
 SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' | sort)
 
 OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
