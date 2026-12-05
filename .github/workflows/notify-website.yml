@@ -1,0 +1,24 @@
+name: notify-website
+
+on:
+  issues:
+    types: [opened, closed, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    if: contains(github.event.issue.labels.*.name, 'finding')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch findings-updated to openOODA/website
+        env:
+          GH_TOKEN: ${{ secrets.OODA_ORG_TOKEN || secrets.OPENOODA_GH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "notify-website: no cross-repo token configured; relying on judge dispatch and hourly tracker cron"
+            exit 0
+          fi
+          gh api -X POST repos/openOODA/website/dispatches -f event_type=findings-updated
