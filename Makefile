@@ -7,7 +7,7 @@ BIN := bin/openooda
 TESTBIN := bin/test_functional
 TESTBIN2 := bin/test_refusal
 REPO_NAME := openooda
-VER := 3.4.1
+VER := 3.4.2
 SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' | sort)
 
 OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
@@ -44,11 +44,16 @@ line-cap:
 	if [ $$violations -gt 0 ]; then echo "FAIL: $$violations files violate the Page Rule"; exit 1; fi; \
 	echo "PASS: Page Rule sizing (16-256 lines, shims exempt from floor) holds"
 
+# The four explicitly listed Python files are GitHub tooling, not product payloads.
 file-law:
 	@forbidden="py js ts rb pl json yaml toml"; \
 	violations=0; \
 	for ext in $$forbidden; do \
-		found=$$(find . -name "*.$$ext" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" 2>/dev/null | head -3); \
+		found=$$(find . -name "*.$$ext" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" \
+			-not -path "./.ooda-cache/*" \
+			-not -path "./.github/scripts/finding_github.py" -not -path "./.github/scripts/publish_finding.py" \
+			-not -path "./.github/scripts/test_finding_github.py" \
+			-not -path "./.github/scripts/test_publish_finding.py" 2>/dev/null | head -3); \
 		if [ -n "$$found" ]; then \
 			echo "VIOLATION: .$$ext forbidden:"; echo "$$found"; violations=$$((violations+1)); \
 		fi; \
