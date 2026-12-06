@@ -11,10 +11,10 @@
 import "core/card_check.oo";
 import "core/card_law.oo";
 import "ooda-standard/fs/process/env.oo";
-import "ooda-standard/core/app/ui/ootheme.oo";
+import "ooda-standard/core/app/ui/theme.oo";
 
 pub fn openooda_ver(fs: &FsReadCap) -> String {
-    let r: Result[String, String] = oo_read_file(fs, "VERSION");
+    let r: Result[String, String] = ooda_read_file(fs, "VERSION");
     if r.is_err() { return "3.4.2"; }
     return str_trim(match r { Ok(s) => s, Err(_) => "3.4.2" });
 }
@@ -81,7 +81,7 @@ pub fn openooda_cards(fs: &FsReadCap) -> Int {
     let mut i: Int = 0;
     while i < list_len(xs) {
         let n: String = list_get(xs, i);
-        let r: Result[String, String] = oo_read_file(fs, "cards/" + n + ".md");
+        let r: Result[String, String] = ooda_read_file(fs, "cards/" + n + ".md");
         if r.is_err() {
             println("  " + n + " — MISSING");
             return 1;
@@ -121,23 +121,23 @@ pub fn openooda_theme(env: &EnvCap, args: List[String], ver: String) -> Int {
     }
     if tn == "" {
         let et: String = match env_get(env, "OODA_THEME") { Ok(s) => str_trim(s), Err(_) => "" };
-        if et != "" && ootheme_known(et) { tn = et; }
+        if et != "" && theme_known(et) { tn = et; }
     }
     if tn == "" {
         let nc: String = match env_get(env, "NO_COLOR") { Ok(s) => str_trim(s), Err(_) => "" };
         if nc != "" { tn = "no-color"; }
     }
     if tn == "" { tn = "ooda-dark"; }
-    if !ootheme_known(tn) {
+    if !theme_known(tn) {
         println("openooda " + ver + ": unknown theme " + tn);
         return 2;
     }
-    let p: OoThemePalette = ootheme_resolve(tn);
-    if !ootheme_verify(p) {
+    let p: ThemePalette = theme_resolve(tn);
+    if !theme_verify(p) {
         println("openooda " + ver + ": theme checksum failed");
         return 1;
     }
-    println(ootheme_tui_frame(p, "openooda", ver, "Root", "pass"));
+    println(theme_tui_frame(p, "openooda", ver, "Root", "pass"));
     return 0;
 }
 
