@@ -115,3 +115,15 @@
 - [ ] **C.1** **Private Clean-Room Corpus & `ooda-bench` + `cortex-e2b` Pilot (~40–60 CU right after `C.0`):** Freeze private held-out `ooda-bench` (`.oo` + OS/defense + multimodal + general-capability regression floor), build clean-room `50/30/20` corpus (50% `.oo`/`ooda-os`/OCAP/defense, 30% general systems/code/reasoning, 20% general OS chat/multimodal, synthetic spec/API traces, n-gram deduped, zero secret/PII leaks), and pass an end-to-end `cortex-e2b` pilot running natively in `ooda-inference`.
 - [ ] **C.2** **Full 4-Tier `v1.0` Wave (right after Phase 7.5 bloat/agent-artifact purge):** Train `cortex-e2b` / `cortex-e4b` / `cortex-12b` / `cortex-31b` + MTP drafters (vision/audio encoders frozen at `0` extra CU, preemption-safe private HF checkpointing + `trap 'colab stop' EXIT`), with strict anti-cheat multi-turn GRPO (`ooda-compiler check --error-format=json` + `ooda-verify white/black` `anti_theater` + hidden functional/negative tests + `OODA_LEAK_CHECK=1`), controllable thinking budgets (`off`/`low`/`high`), OCAP tool fluency + `Untrusted[T]` anti-hijack defense, and `imatrix` + `Q4_0`/`Q4_K_M` packaging.
 - [ ] **C.3** **Signed Public `v1.0` Release & Continuous OS Refresh Waves (`v1.1`, `v2.0`, ...):** Publish `ooda-sign` (`ML-DSA-87` + `SLH-DSA-SHAKE-256`) signed Apache-2.0 GGUFs + `ooda-bench` scorecards to public `openOODA/cortex-{e2b,e4b,12b,31b,draft}` HF repos, and run incremental `~250–500 CU` refresh waves as `ooda-os` evolves.
+
+
+---
+
+## Post-v0.12 Track: `ooda-connect` Global Roaming, Multiplexing & Stealth Hardening
+- [ ] **Global Roaming & 6-Node Homelab Mesh:** Outbound-only `:443` rendezvous relay (DERP-style, zero port-forwarding on either NAT), automatic LAN-first → lowest-latency WAN relay failover, sleep/Wi-Fi roam reconnect + stream resume, and 6-node homelab rollout (`starjammer`, `ringmaster`, `spotlight`, `zebes`, `blackbird`, `epoch`).
+- [ ] **Concurrent Daemon & Stream Multiplexing:** Replace sequential `ooh_serve_daemon` accept loop with concurrent connection handling + multiplexed logical streams over one `:443` TLS tunnel.
+- [ ] **Interactive PTY & Port Forwarding:** Full raw PTY streaming (`Ctrl-C`, `SIGWINCH`, remote `ooda-frame --tui`) plus `-L` / `-R` / SOCKS5 forwarding over `:443`.
+- [ ] **Resumable Multi-GB Binary Transfers (`scp`/`sftp`):** Remove the 16 MiB cap and base64 overhead in `transfer.oo`; add raw binary chunk streaming with BLAKE3 block checkpoints and drop-resume.
+- [ ] **Active-Probe Resistance (`:443` Decoy Fallback):** Validate a keyed knock in `ClientHello` and silently serve a benign static HTTPS fallback to unknown active probers/scanners.
+- [ ] **Laptop-Loss Security & 1-Command Onboarding:** Passphrase/TPM2/YubiKey `OOSEAL1` key sealing, time-bounded `.oocap` grants (`grant --ttl`), and one-shot `ooda-connect invite` / `join <token>` enrollment.
+- [ ] **Live `win-stream` & Native OS Services:** Wire `OOWS1` 5-phase window migration (`oows_migrate.oo`) to live `ooda-compositor` / `ooda-frame` VMOs, and ship `ooda-connect service install` (`systemd` + Windows Service).
