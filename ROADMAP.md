@@ -133,4 +133,5 @@
 - [ ] **Living Capability Cards (`<tool> about --card` Fleet Pass + Install Caching):**
   - **Fleet-wide repo pass:** Standardize `<tool> about --card` across all repos (emitting canonical `OOCARD1`: `name`, `tagline`, `intents`, `verbs`, `caps`, `connects`, `example`), verified against `ooda.pkg` by `ooda-verify` (zero new files per repo).
   - **Install/package hook:** Wire pure-`.oo` `ooda-install`, `install.sh`, and `ooda-package` so every install/update runs `<tool> about --card > ~/.openooda/cards/<name>.oot` (and removes stale cards on uninstall).
-  - **Zero-exec consumers:** `ooda cards` / `ooda cards --find`, `ooda-dashboard` Capabilities & Cards Deck, and `ooda-frame` `Super+Alt+Space` intent search all read `~/.openooda/cards/*.oot` directly.
+  - **Zero-exec consumers:** `ooda cards` / `ooda card <name>` / `ooda cards --find`, `ooda-dashboard` Capabilities & Cards Deck, and `ooda-frame` `Super+Alt+Space` intent search all read `~/.openooda/cards/*.oot` directly.
+  - **Card-driven `ooda-settings`:** Generate `ooda-settings` panels/controls directly from installed `~/.openooda/cards/*.oot` (`OOCARD1` metadata + optional `settings=`/`config=` keys) after the fleet card sweep completes.
