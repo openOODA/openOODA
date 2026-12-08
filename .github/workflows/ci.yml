@@ -37,9 +37,9 @@ jobs:
           test -f .gitattributes
           test -f .gitignore
           test -d cards
-          # Constitutional root: the 10 mandatory entries must exist; generated bin/ and
-          # dist/ are ignored, and only the documented companion entries may appear beside them.
-          mandatory="AGENTS.md README.md VERSION Makefile ooda.pkg anchor.oo cards cli core tests"
+          # Constitutional root: the 5 mandatory entries must exist; only the
+          # documented companion entries may appear beside them.
+          mandatory="AGENTS.md README.md VERSION Makefile cards"
           companions="LICENSE LEGACY.md ROADMAP.md SECURITY.md THREAT_MODEL.md TRADEMARKS.md spec"
           for e in $mandatory; do
             test -e "$e" || { echo "ERR missing constitutional root entry $e"; exit 1; }
@@ -75,43 +75,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: openOODA
-      - name: install standalone @core toolchain from openOODA/install@hub
-        run: |
-          set -euo pipefail
-          command -v clang >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y clang)
-          mkdir -p "$HOME/.openooda/bin" "$HOME/.openooda/cards" "$HOME/.openooda/ooda-standard" /tmp/oo-hub
-          hub="https://github.com/openOODA/install/releases/download/hub"
-          curl -fsSL "$hub/SHA256SUMS" -o /tmp/oo-hub/SHA256SUMS
-          for f in ooda-compiler-linux-x86_64 libooda-runtime.a ooda-verify-linux-x86_64 ooda-standard-linux-x86_64.tar.gz cap_table.oot; do
-            curl -fsSL "$hub/$f" -o "/tmp/oo-hub/$f"
-            grep -E "  $f\$" /tmp/oo-hub/SHA256SUMS | (cd /tmp/oo-hub && sha256sum -c -)
-          done
-          cp -f /tmp/oo-hub/ooda-compiler-linux-x86_64 "$HOME/.openooda/bin/ooda-compiler"
-          cp -f /tmp/oo-hub/ooda-verify-linux-x86_64 "$HOME/.openooda/bin/ooda-verify"
-          cp -f /tmp/oo-hub/libooda-runtime.a "$HOME/.openooda/bin/libooda-runtime.a"
-          cp -f /tmp/oo-hub/cap_table.oot "$HOME/.openooda/cards/cap_table.oot"
-          cp -f "${{ github.workspace }}/openOODA/AGENTS.md" "$HOME/.openooda/AGENTS.md"
-          cp -f "${{ github.workspace }}"/openOODA/cards/*.md "$HOME/.openooda/cards/"
-          chmod +x "$HOME/.openooda/bin/ooda-compiler" "$HOME/.openooda/bin/ooda-verify"
-          tar -xzf /tmp/oo-hub/ooda-standard-linux-x86_64.tar.gz -C "$HOME/.openooda/ooda-standard"
-          test -f "$HOME/.openooda/ooda-standard/core/anchor.oo"
-          rm -rf /tmp/oo-hub
-      - name: build, verify, and run standalone test suites
+      - name: verify docs, cards, specs, and tooling tests
         working-directory: ${{ github.workspace }}/openOODA
         run: |
           set -euo pipefail
-          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s .github/scripts -p 'test_*finding*.py'
-          make build verify test
-          OODA_FS_READDIR="$PWD:$HOME/.openooda" "$HOME/.openooda/bin/ooda-verify" cycle . --json | tee /tmp/ooda-verify.json
-          grep -q '"quorum_mask":255' /tmp/ooda-verify.json
-          mkdir -p dist
-          cp -f bin/openooda dist/openooda-linux-x86_64
-          (cd dist && sha256sum openooda-linux-x86_64 > openooda-linux-x86_64.sha256)
-      - name: upload release assets
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-assets-linux-x86_64
-          path: openOODA/dist/*
+          make check test
 
   auto-release:
     needs: [verify, integration]
@@ -120,5 +88,5 @@ jobs:
       contents: write
     uses: ./.github/workflows/auto-release.yml
     with:
-      artifact_pattern: release-assets-*
+      artifact_pattern: ''
       target_tag: ${{ inputs.target_tag || needs.verify.outputs.version_tag }}
