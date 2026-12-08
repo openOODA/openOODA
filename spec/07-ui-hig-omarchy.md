@@ -164,4 +164,5 @@ Every UI-touching repository integrates through **one unbroken pipeline** (`ooda
      - **Toolchain:** `ooda`, `ooda-compiler`, `ooda-runtime` (full archive pack: `core`, `pqc`, `openooda`, `win64`, `nostd`), `ooda-standard`, `ooda-package`, `ooda-verify`, `ooda-language`.
      - **UI, Themes & Apps:** `ooda-theme`, `ooda-frame` (GUI+TUI + starter `.oot` pins), `ooda-software`.
      - **Graphics & Game Engines:** `ooda-2d`, `ooda-3d` (ready out of the box for building 2D/3D apps & games).
+     - **Networking & Mesh:** `ooda-connect` (forward-secret OOH2 ssh/scp/sftp/services + OOM2 mesh/quorum/DNS/relay, OOCAP1-gated).
    - **Optional Add-On Profiles:** `--desktop` (`ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-code`, `ooda-settings`, `ooda-vault`), `--ai` (`ooda-inference`), `--os` (`ooda-os.iso` + `ooda-flasher`), and `--pkg ooda-bridge`.
