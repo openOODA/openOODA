@@ -38,3 +38,9 @@
    - **Every user-facing GUI is a Frame**: Desktop apps, tools, and applets ship as `ooda-frame` views/pins (hosted in floating or tiled compositor windows with universal `Min / Max / Float-Tile / Close` chrome).
    - **Single Canonical Button & Card Format (Omarchy + GNOME)**: All pure-native UIs (`ooda-frame`, `ooda-theme`, `ooda-panel`, `ooda-compositor`) MUST import `ooda-standard/core/app/ui/native/kit.oo` (`ui_n_card`, `ui_n_btn`, `ui_n_btn_var`, `ui_n_tab_bar_ind`) and live 11-slot `CW_PAL_BASE` tokens (`ui_n_pal`). Never draw flat unstyled rectangles or hardcode hex colors.
    - **Agent Blueprint**: Read `ooda-apps/ooda-frame/AGENTS.md` before building any new GUI frame.
+
+7. **Omarchy DE Parity & Live `ooda-theme` `op 29` Integration**:
+   - **Top Bar (`waybar/config.jsonc` & `style.css`)**: `height = 26` (DPI-scaled), persistent workspaces `1..5` ALWAYS in fixed ascending numerical order (never reordering active workspace to the far left), `#workspaces button.empty` muted (`pn_pal(va, 5)`), active workspace accented + underlined (`pn_pal(va, 6)`), `margin-left/right = 8`.
+   - **Tiling & Animations (`hypr/looknfeel.conf`)**: `gaps_in = 5`, `gaps_out = 10` (DPI-scaled), `border_size = 2` (`cm_pal(st, 6)` active, `cm_pal(st, 3)` inactive), `easeOutQuint` (`1 - (1 - t)^5`) cubic/quintic window & workspace motion.
+   - **Content-Fitted Walker Popups (`walker/style.css`)**: `padding = 20px`, `border = 2px`, dynamic `PN_OVR_W_OUT`/`PN_OVR_H_OUT` per mode so popups (`POWER MENU` `280x244`, `openOODA` `300x356`, `APPEARANCE` `300x164`, `WELCOME` `640x360`, `SESSION LOCKED` `420x340`) fit tightly with zero dead space.
+   - **Live `ooda-theme` Registry (`op 29` subcodes `11..15`)**: `ooda-compositor`, `ooda-panel`, and `ooda-frame` read the 41 built-in `/system/themes/*.oot` presets (`op 29` sub `12`/`13`) and switch by slug (`sub 11`) or index (`sub 2`) with automatic `CW_PAL_BASE` + `.qoi` wallpaper reload.
