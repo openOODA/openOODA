@@ -129,7 +129,7 @@ A Star Trek **LCARS** look is supported purely as an **opt-in `lcars` preset in 
 ## 9. Ecosystem App Split & Visual Verification Gate
 
 1. **App Consolidation Boundary:**
-   - **6 Core Native Apps:** `ooda-frame`, `ooda-software`, `ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-code` (plus `ooda-dashboard` in `openOODA-system/` as the `localhost:9090` Cockpit service).
+   - **5 Core Native Apps:** `ooda-frame`, `ooda-software`, `ooda-terminal`, `ooda-files`, `ooda-camera` (plus `ooda-dashboard` in `openOODA-system/` as the `localhost:9090` Cockpit service).
    - **Frame Pins (`.oot`):** Tier 1 (`calculator`, `clock`, `calendar`, `screenshot`) and Tier 2 (`photos`, `media` over `mcode` codecs, `passwords` over `ooda-vault`, `flasher`, `remote`, lightweight `notepad`).
    - **Third-Party / Compatibility:** `ooda-realms` (`ooda-container`) for AppImage/`apppak`/containers/Flatpak isolation, and **Flathub Bazaar** for browsers/PWAs, LibreOffice/OnlyOffice, chat, IDEs, Steam, and heavy creative suites.
 2. **Mandatory Visual Gate (before retiring any app into a Frame Pin):** Every updated widget/frame must be rendered and visually inspected across **4 viewport sizes** (`320×480` micro-tile, `640×400` half-tile, `960×540` standard, `1920×1080` wide) in both **dark** and **light** `ooda-theme` presets with zero text overlap, zero clip overflow, and verified `...` / word-wrap behavior.
@@ -149,7 +149,7 @@ Every UI-touching repository integrates through **one unbroken pipeline** (`ooda
 | **`ooda-settings`** | GNOME HIG Control Center | Uses `NavigationSplitView` + `PreferencesGroup` + `Clamp(680)` for Appearance/Theme/Density/Wallpaper, writing `~/.openooda/theme.oot` and triggering live fan-out. |
 | **`ooda-frame`** | Universal `.oot` Frame runtime | Replaces its v0.2.0 `5×7` square bootstrap painter with `ooda-standard/core/app/ui/` GNOME HIG widgets, `UiFont`, and live `ooda-theme` sync (optionally accelerated by `ooda-2d` / `ooda-3d`). |
 | **`ooda-2d`, `ooda-3d`** | Shared 2D/3D graphics engines | Provide SDF rounded rects, Bezier paths, sprites, and 3D viewports for `ooda-frame`, DE effects, and `openOODA-games`. |
-| **`ooda-software`, `ooda-files`, `ooda-terminal`, `ooda-camera`, `ooda-code`** | Core native apps | Consume `ooda-standard/core/app/ui/` + `ooda-theme` directly (`theme=system` live reload, matching `HeaderBar`, `BoxedList`, focus rings, and zero repo-local theme overrides). |
+| **`ooda-software`, `ooda-files`, `ooda-terminal`, `ooda-camera`** | Core native apps | Consume `ooda-standard/core/app/ui/` + `ooda-theme` directly (`theme=system` live reload, matching `HeaderBar`, `BoxedList`, focus rings, and zero repo-local theme overrides). |
 | **`ooda-screensaver`, `ooda-boot`** | Idle, lock & boot chrome | Sync accent/surface tokens from `ooda-theme` and obey `ooda-standard/core/app/ui/omarchy/idle_fsm.oo` (and lock/clipboard-burn invariants). |
 
 ---
@@ -165,4 +165,4 @@ Every UI-touching repository integrates through **one unbroken pipeline** (`ooda
      - **UI, Themes & Apps:** `ooda-theme`, `ooda-frame` (GUI+TUI + starter `.oot` pins), `ooda-software`.
      - **Graphics & Game Engines:** `ooda-2d`, `ooda-3d` (ready out of the box for building 2D/3D apps & games).
      - **Networking & Mesh:** `ooda-connect` (forward-secret OOH2 ssh/scp/sftp/services + OOM2 mesh/quorum/DNS/relay, OOCAP1-gated).
-   - **Optional Add-On Profiles:** `--desktop` (`ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-code`, `ooda-settings`, `ooda-vault`), `--ai` (`ooda-inference`), `--os` (`ooda-os.iso` + `ooda-flasher`), and `--pkg ooda-bridge`.
+   - **Optional Add-On Profiles:** `--desktop` (`ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-settings`, `ooda-vault`), `--ai` (`ooda-inference`), `--os` (`ooda-os.iso` + `ooda-flasher`), and `--pkg ooda-bridge`.
