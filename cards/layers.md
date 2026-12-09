@@ -10,6 +10,6 @@
    - Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell` (shell/date/tty/mux), `ooda-start` (init/logs/cron/power), `ooda-theme`, `ooda-vault`, `ooda-web`.
 4. **`@openOODA-apps` (Flagship Native Applications — `19` Packages)**:
    - `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
-5. **`@openOODA-games` (Deterministic Game Engine & Native Games — `10` Packages)**:
-   - `ooda-engine`, `ooda-arcade`, `ooda-capella`, `ooda-commander`, `ooda-island`, `ooda-parcel`, `ooda-retro`, `ooda-ski`, `ooda-strike`, `ooda-voxel`.
-6. **Fleet Census**: `69` product packages (`11` core + `29` system + `19` apps + `10` games) + `7` `@openOODA` umbrella repos = `76` product+platform repos; plus `5` `.github` org-profile repos = `81` total repos across the 5 canonical organizations.
+5. **`@openOODA-games` (Deterministic Game Engine & Native Games — `6` Packages)**:
+   - `ooda-engine`, `ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`.
+6. **Fleet Census**: `65` product packages (`11` core + `29` system + `19` apps + `6` games) + `7` `@openOODA` umbrella repos = `72` product+platform repos; plus `5` `.github` org-profile repos = `77` total repos across the 5 canonical organizations.
