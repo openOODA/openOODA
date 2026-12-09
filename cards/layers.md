@@ -8,8 +8,8 @@
    - Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot` (UEFI + TPM2/DICE/Caliptra), `ooda-container` (realms + sandbox/caps), `ooda-drivers` (storage/net/io/modem/virt/accel), `ooda-firmware`, `ooda-hardware` (hw/audio/bt/sensors/rgb), `ooda-kernel` (capability microkernel + CXL 3.0).
    - Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data` (data/text/read), `ooda-database`, `ooda-filesystem` (OOVFS + disk/list), `ooda-firewall`, `ooda-health` (ps/top/proc/units), `ooda-inference`.
    - Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell` (shell/date/tty/mux), `ooda-start` (init/logs/cron/power), `ooda-theme`, `ooda-vault`, `ooda-web`.
-4. **`@openOODA-apps` (Flagship Native Applications — `19` Packages)**:
-   - `ooda-browser`, `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-media`, `ooda-notepad`, `ooda-office`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
+4. **`@openOODA-apps` (Flagship Native Applications — `16` Packages)**:
+   - `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-code`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
 5. **`@openOODA-games` (Deterministic Game Engine & Native Games — `6` Packages)**:
    - `ooda-engine`, `ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`.
-6. **Fleet Census**: `65` product packages (`11` core + `29` system + `19` apps + `6` games) + `7` `@openOODA` umbrella repos = `72` product+platform repos; plus `5` `.github` org-profile repos = `77` total repos across the 5 canonical organizations.
+6. **Fleet Census**: `62` product packages (`11` core + `29` system + `16` apps + `6` games) + `7` `@openOODA` umbrella repos = `69` product+platform repos; plus `5` `.github` org-profile repos = `74` total repos across the 5 canonical organizations.
