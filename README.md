@@ -1,4 +1,4 @@
-# `openOODA` · [Spec]
+# `openOODA` · [Library]
 
 Public specification, governance, quick cards, threat model, and community issue hub for the openOODA stack.
 
