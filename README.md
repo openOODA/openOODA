@@ -1,17 +1,22 @@
-# <img src="https://raw.githubusercontent.com/openOODA/.github/master/brand/option-b/openOODA.svg" width="32" align="top"> openOODA
+# `openOODA` · [Spec]
 
-Capability-secured computing stack built in native `.oo` with zero ambient authority (`CapReg64`). Full documentation, live status, and downloads live at **[openooda.org](https://openooda.org)** and the **[GitHub org overview](https://github.com/openOODA)**.
+Public specification, governance, quick cards, threat model, and community issue hub for the openOODA stack.
 
-## Docs & Quick Cards
+## Scope & Boundary
+- **OWNS**: Language specs (`spec/`), 8 Quick Cards (`cards/`), security/threat docs, and public issue tracking.
+- **DELEGATES**: `ooda` CLI (renders `cards/*.md`) and `openOODA-*` component repositories (host source implementations).
+- **BOUNDARY**: `spec` (documentation and governance repository; no compiled binary artifact).
 
-- **Architecture & Spec**: [`ROADMAP.md`](ROADMAP.md) · [`spec/01-lexical.md`](spec/01-lexical.md) · [`SECURITY.md`](SECURITY.md) · [`THREAT_MODEL.md`](THREAT_MODEL.md) · [`LICENSE`](LICENSE)
-- **Quick Cards (`ooda <card>`)**: [`ooda`](cards/ooda.md) · [`layers`](cards/layers.md) · [`spec`](cards/spec.md) · [`rules`](cards/rules.md) · [`ui`](cards/ui.md) · [`security`](cards/security.md) · [`privacy`](cards/privacy.md) · [`defense`](cards/defense.md)
+## Quickstart
+- **Cards**: [`ooda`](cards/ooda.md) · [`layers`](cards/layers.md) · [`spec`](cards/spec.md) · [`rules`](cards/rules.md)
+- [`ui`](cards/ui.md) · [`security`](cards/security.md) · [`privacy`](cards/privacy.md) · [`defense`](cards/defense.md)
+- **Specs**: [`01-lexical.md`](spec/01-lexical.md) · [`ROADMAP.md`](ROADMAP.md) · [`SECURITY.md`](SECURITY.md)
 
-## Public Hub
-
-All `openOODA-*` component repositories are private. File bugs, ideas, and security reports here:
-
-- **Issues**: [github.com/openOODA/openOODA/issues](https://github.com/openOODA/openOODA/issues)
-- **Discussions**: [github.com/openOODA/openOODA/discussions](https://github.com/openOODA/openOODA/discussions)
-- **Private Security Advisories**: [github.com/openOODA/openOODA/security/advisories/new](https://github.com/openOODA/openOODA/security/advisories/new)
-- **Security Challenge**: [openooda.org/challenge](https://openooda.org/challenge)
+## Verify, Targets & Security
+```sh
+make verify && make test
+```
+- **Targets**: `none` (specification and governance repository)
+- **Capabilities (`CapReg64`)**: `none` · **Purity**: `docs` (zero `.py`/`.js` payloads outside `.github/scripts/`)
+- **Docs**: [`AGENTS.md`](AGENTS.md) · [`TRADEMARKS.md`](TRADEMARKS.md)
+- **Links**: [openooda.org](https://openooda.org) · [Issues](https://github.com/openOODA/openOODA/issues) · [LICENSE](LICENSE)
