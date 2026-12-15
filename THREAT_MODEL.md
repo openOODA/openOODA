@@ -34,8 +34,8 @@ All `openOODA-*` component repositories remain **private**. Send all public feed
 
 Security depends on clear boundaries. openOODA **assumes** and treats the following as outside software-only defense unless paired with hardware/operational controls:
 
-1. **Silicon & Firmware Root of Trust:** Correct hardware behavior of the CPU, MMU, IOMMU, hardware RNG, TPM 2.0 / DICE / Caliptra root-of-trust, and immutable UEFI firmware prior to `ooda-boot`.
-2. **Hosted OS Kernel Integrity (Non-Native Builds):** When running openOODA tools hosted on Linux, Windows, or macOS instead of native `ooda-kernel`, host kernel compromises sit below the openOODA userspace/Landlock boundary.
+1. **Silicon & Pre-UEFI Firmware Root of Trust:** Correct hardware behavior of the CPU, MMU, IOMMU, hardware RNG, TPM 2.0 / DICE / Caliptra root-of-trust, and motherboard SPI BIOS/UEFI firmware (including proprietary Intel ME / AMD PSP) prior to UEFI Secure Boot handoff into `ooda-boot`. Full end-to-end validation below UEFI requires open firmware (e.g., coreboot / Dasharo with ME disabled) or open silicon.
+2. **Hosted OS Kernel Integrity (Non-Native Builds):** When running openOODA apps hosted on Linux or Windows instead of native `ooda-os`, binaries enforce self-imposed runtime containers (Linux Landlock + seccomp + `PR_SET_DUMPABLE=0`; Windows JobObject/RestrictedToken) and compile-time function-level OCAPs, while host kernel compromises sit below that boundary.
 3. **Physical Possession & Invasive Hardware Attacks:** Decapping chips, laser fault injection, or unencrypted bus probing on systems without SME/SEV/TME/MKTME or physical tamper controls.
 4. **Authorized Operator Intent / Misconfiguration:** An operator intentionally granting an overly broad capability bundle (`FsWriteCap`, `NetCap`, `RawPtrCap`) or running an `unsafe` / `extern "C"` boundary without sandboxing.
 5. **Pre-1.0 Clean-Break Evolution:** While openOODA is in `0.x` active hardening (`ROADMAP.md`), language/syscall ABIs evolve with clean breaks prior to `1.0` freeze.
