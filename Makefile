@@ -54,7 +54,7 @@ check: file-law link-law
 		test "$$l" -ge 8 -a "$$l" -le 64 || { echo "ERR $$f lines=$$l outside 8..64"; exit 1; }; \
 		grep -q "cards/$$c.md" README.md || { echo "ERR $$f not linked in README.md"; exit 1; }; \
 	done; \
-	for s in 01-lexical.md 02-types-layout.md 03-memory-capabilities.md 04-concurrency.md 05-abi-ffi.md 06-native-toolchain.md 07-ui-hig-omarchy.md; do \
+	for s in 01-lexical.md 02-types-layout.md 03-memory-capabilities.md 04-concurrency.md 05-abi-ffi.md 06-native-toolchain.md 07-ui-hig-shell.md; do \
 		test -s "spec/$$s" || { echo "ERR missing or empty spec/$$s"; exit 1; }; \
 	done; \
 	grep -q 'linguist-language=OODA' .gitattributes || { echo "ERR .gitattributes missing OODA mapping"; exit 1; }; \

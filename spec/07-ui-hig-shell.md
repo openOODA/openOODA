@@ -1,25 +1,25 @@
-# 07 — openOODA UI Standard: GNOME HIG (`libadwaita`) Windows in an Omarchy Tiling Shell
+# 07 — openOODA UI Standard: openOODA HIG (`libadwaita` interop) Windows in an openOODA Tiling Shell
 
 > **Status:** Normative UI specification (`openOODA v3.4.0`). **Next #1 priority** before converting additional Tier 1/2 apps into `.oot` Frame Pins.
 
 ## 0. Canonical Repositories
-- **Written Specification:** [`openOODA/openOODA/spec/07-ui-hig-omarchy.md`](07-ui-hig-omarchy.md)
+- **Written Specification:** [`openOODA/openOODA/spec/07-ui-hig-shell.md`](07-ui-hig-shell.md)
 - **Theme Source of Truth & Assets:** `openOODA-system/ooda-theme` (41×2 themes + `lcars`, 82 QOI wallpapers, `theme.oot` fan-out)
-- **Shared Executable UI Kit:** `openOODA-core/ooda-standard/core/app/ui/` (`theme.oo`, `widget/*`, `font/text.oo`, `layout/*`, `omarchy/*`)
+- **Shared Executable UI Kit:** `openOODA-core/ooda-standard/core/app/ui/` (`theme.oo`, `widget/*`, `font/text.oo`, `layout/*`, `shell/*`)
 - **Universal Declarative Frame Runtime:** `openOODA-apps/ooda-frame`
 - **2D & 3D Graphics / Game Engines:** `openOODA-system/ooda-2d`, `openOODA-system/ooda-3d`
 - **Desktop Tiling Shell, Settings & Idle:** `openOODA-system/{ooda-compositor,ooda-panel,ooda-settings,ooda-screensaver,ooda-boot}`
 
 ---
 
-## 1. Architecture Split: Omarchy Shell × GNOME HIG Windows
+## 1. Architecture Split: openOODA Shell × openOODA HIG Windows
 
-openOODA intentionally pairs **Omarchy outside the window** with **GNOME HIG (`libadwaita`) inside the window**:
+openOODA intentionally pairs **openOODA Shell outside the window** with **openOODA HIG (`libadwaita` interop) inside the window**:
 
 | Layer | Owner | Design Language | Key Responsibilities |
 | --- | --- | --- | --- |
-| **Desktop Shell** | `ooda-compositor`, `ooda-panel`, `ooda-standard/.../omarchy/` | **Omarchy** | BSP tiling (`8px` gaps, `2px` active accent border, `1px` unfocused hairline), slim `28px` top bar, `Super+Alt+Space` / `Super+Space` quick-launcher & Super-Menu, 1-click live `theme.oot` / `CW_PAL_BASE` fan-out. |
-| **Window Interior** | `ooda-frame` & all native `.oo` GUI apps | **GNOME HIG (`libadwaita`)** | `6/12/18/24px` spatial rhythm, `HeaderBar`, adaptive `NavigationSplitView`, `12px` `BoxedList` / `PreferencesGroup` cards, anti-aliased `UiFont`, WCAG contrast, and visual parity with Flathub Bazaar GTK4/`libadwaita` apps. |
+| **Desktop Shell** | `ooda-compositor`, `ooda-panel`, `ooda-standard/.../shell/` | **openOODA Shell** | BSP tiling (`8px` gaps, `2px` active accent border, `1px` unfocused hairline), slim `28px` top bar, `Super+Alt+Space` / `Super+Space` quick-launcher & Super-Menu, 1-click live `theme.oot` / `CW_PAL_BASE` fan-out. |
+| **Window Interior** | `ooda-frame` & all native `.oo` GUI apps | **openOODA HIG (`libadwaita` interop)** | `6/12/18/24px` spatial rhythm, `HeaderBar`, adaptive `NavigationSplitView`, `12px` `BoxedList` / `PreferencesGroup` cards, anti-aliased `UiFont`, WCAG contrast, and visual parity with Flathub Bazaar GTK4/`libadwaita` apps. |
 
 ---
 
@@ -52,7 +52,7 @@ All geometry derives from a strict **`6px` base spatial unit**:
    - The `5×7` bitmap font (`font5x7.oo`) is permitted **only** as an early-boot/headless fallback when no `.ttf` file is available — **never** as the default desktop UI presentation.
    - **Interim Apache-2.0 Font Pairing (`/system/share/fonts/`):** Ship **`Open Sans`** (UI sans — Apache-2.0, already on host at `/usr/share/fonts/open-sans/OpenSans-{Regular,Semibold,Bold}.ttf`) + **`Roboto Mono`** (or **`Droid Sans Mono`** — Apache-2.0 monospace) until replaced by openOODA's own typeface.
    - **Long-Term In-House Typeface:** **`Boyd` Typeface Family** (`Boyd Sans`, `Boyd Mono`, `Boyd Display`, `Boyd Symbols` in `ooda-theme/fonts/boyd/`, built via pure-`.oo` `boyd-ttf` with `UPEM=1024`, high x-height, tabular numerals, and `1.5px` HIG symbolic icons) to replace the interim Apache-2.0 fonts.
-2. **GNOME HIG Type Scale (`1.0×` scale):**
+2. **openOODA HIG Type Scale (`1.0×` scale):**
 
 | Role | Size | Weight | Line Height | Usage |
 | --- | --- | --- | --- | --- |
@@ -109,8 +109,8 @@ Every `.oot` Frame Pin and native app composes from these canonical primitives:
 
 | Shortcut | Action | Scope |
 | --- | --- | --- |
-| `Super+Alt+Space` | Open Applications Launcher | Omarchy Shell |
-| `Super+Space` | Open Super-Menu / Cheatsheet | Omarchy Shell |
+| `Super+Alt+Space` | Open Applications Launcher | openOODA Shell |
+| `Super+Space` | Open Super-Menu / Cheatsheet | openOODA Shell |
 | `Tab` / `Shift+Tab` | Move `2px` `accent` focus ring | Window / Frame |
 | `Ctrl+M` | Toggle `MorphStrip` (`ooda-inference morph-frame`) | `ooda-frame` |
 | `Ctrl+P` | Pin / Unpin current `.oot` Frame | `ooda-frame` |
@@ -122,7 +122,7 @@ Every `.oot` Frame Pin and native app composes from these canonical primitives:
 
 ## 8. Optional `lcars` Theme Preset
 
-A Star Trek **LCARS** look is supported purely as an **opt-in `lcars` preset in `ooda-theme`** (warm amber/peach/lavender/cyan palette + optional elbow header accent when `theme=lcars`). All GNOME HIG spacing (`6/12/18/24px`), `UiFont` readability, WCAG contrast, adaptive collapse breakpoints, and pane clipping invariants remain enforced.
+A Star Trek **LCARS** look is supported purely as an **opt-in `lcars` preset in `ooda-theme`** (warm amber/peach/lavender/cyan palette + optional elbow header accent when `theme=lcars`). All openOODA HIG spacing (`6/12/18/24px`), `UiFont` readability, WCAG contrast, adaptive collapse breakpoints, and pane clipping invariants remain enforced.
 
 ---
 
@@ -143,21 +143,21 @@ Every UI-touching repository integrates through **one unbroken pipeline** (`ooda
 | Repo | Integration Role | Required Changes / Contract |
 | --- | --- | --- |
 | **`ooda-theme`** | Canonical theme & wallpaper authority | Owns all 41×2 palettes (+ `lcars`), 82 QOI wallpapers, and atomic `~/.openooda/theme.oot` / `theme.resolved.oot` writes; no app may fork or hardcode separate theme tables. |
-| **`ooda-standard`** | Single shared GNOME HIG + Omarchy UI kit | `core/app/ui/` implements the canonical `HeaderBar`, `NavigationSplitView`, `BoxedList`, `ActionRow`, `Clamp`, `StatusPage`, `ToastOverlay`, `Banner`, `UiStyle` (`6/12/18/24px`, `12/8/999px` radii, density), anti-aliased `UiFont`, WCAG contrast check, and `omarchy/*` models. |
-| **`ooda-compositor`** | Omarchy BSP tiling + live theme/DPI fan-out | Enforces `8px` tile gaps, `2px` active `accent` border / `1px` unfocused hairline, and broadcasts live 10-slot `CW_PAL_BASE` + DPI/density updates to all connected `x86_64-openooda` VMO clients. |
+| **`ooda-standard`** | Single shared openOODA HIG + openOODA Shell UI kit | `core/app/ui/` implements the canonical `HeaderBar`, `NavigationSplitView`, `BoxedList`, `ActionRow`, `Clamp`, `StatusPage`, `ToastOverlay`, `Banner`, `UiStyle` (`6/12/18/24px`, `12/8/999px` radii, density), anti-aliased `UiFont`, WCAG contrast check, and `shell/*` models. |
+| **`ooda-compositor`** | openOODA BSP tiling + live theme/DPI fan-out | Enforces `8px` tile gaps, `2px` active `accent` border / `1px` unfocused hairline, and broadcasts live 10-slot `CW_PAL_BASE` + DPI/density updates to all connected `x86_64-openooda` VMO clients. |
 | **`ooda-panel`** | Slim `28px` bar + Launchers | Uses `ooda-standard` HIG pills/cards and live `ooda-theme` tokens for the `28px` top bar, `Super+Alt+Space` Apps Launcher, and `Super+Space` Super-Menu. |
-| **`ooda-settings`** | GNOME HIG Control Center | Uses `NavigationSplitView` + `PreferencesGroup` + `Clamp(680)` for Appearance/Theme/Density/Wallpaper, writing `~/.openooda/theme.oot` and triggering live fan-out. |
-| **`ooda-frame`** | Universal `.oot` Frame runtime | Replaces its v0.2.0 `5×7` square bootstrap painter with `ooda-standard/core/app/ui/` GNOME HIG widgets, `UiFont`, and live `ooda-theme` sync (optionally accelerated by `ooda-2d` / `ooda-3d`). |
+| **`ooda-settings`** | openOODA HIG Control Center | Uses `NavigationSplitView` + `PreferencesGroup` + `Clamp(680)` for Appearance/Theme/Density/Wallpaper, writing `~/.openooda/theme.oot` and triggering live fan-out. |
+| **`ooda-frame`** | Universal `.oot` Frame runtime | Replaces its v0.2.0 `5×7` square bootstrap painter with `ooda-standard/core/app/ui/` openOODA HIG widgets, `UiFont`, and live `ooda-theme` sync (optionally accelerated by `ooda-2d` / `ooda-3d`). |
 | **`ooda-2d`, `ooda-3d`** | Shared 2D/3D graphics engines | Provide SDF rounded rects, Bezier paths, sprites, and 3D viewports for `ooda-frame`, DE effects, and `openOODA-games`. |
 | **`ooda-software`, `ooda-files`, `ooda-terminal`, `ooda-camera`** | Core native apps | Consume `ooda-standard/core/app/ui/` + `ooda-theme` directly (`theme=system` live reload, matching `HeaderBar`, `BoxedList`, focus rings, and zero repo-local theme overrides). |
-| **`ooda-screensaver`, `ooda-boot`** | Idle, lock & boot chrome | Sync accent/surface tokens from `ooda-theme` and obey `ooda-standard/core/app/ui/omarchy/idle_fsm.oo` (and lock/clipboard-burn invariants). |
+| **`ooda-screensaver`, `ooda-boot`** | Idle, lock & boot chrome | Sync accent/surface tokens from `ooda-theme` and obey `ooda-standard/core/app/ui/shell/idle_fsm.oo` (and lock/clipboard-burn invariants). |
 
 ---
 
 ## 11. Backend-Agnostic TUI / SSH Mode & Universal Default Install
 
 1. **`ooda-frame` TUI / SSH Backend (`--tui`):**
-   - `ooda-frame run <file.oot>` automatically renders **GNOME HIG GUI** when Wayland / `ooda-os` is active, and falls back seamlessly to an **ANSI/Unicode TUI** over SSH/headless TTY using `ooda-theme` SGR tokens (honoring `NO_COLOR`).
+   - `ooda-frame run <file.oot>` automatically renders **openOODA HIG GUI** when Wayland / `ooda-os` is active, and falls back seamlessly to an **ANSI/Unicode TUI** over SSH/headless TTY using `ooda-theme` SGR tokens (honoring `NO_COLOR`).
    - `terminal` panes in `.oot` support launching and embedding interactive CLI/TUI tools cleanly inside both GUI and TUI sessions.
 2. **Universal Default Install (`ooda-install`):**
    - Every host (desktop, headless server/CI, or Windows) receives the same clean core bundle:
