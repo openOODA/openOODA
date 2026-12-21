@@ -119,6 +119,22 @@
   3. **Compiler + 8-Hat Self-Play ("AlphaZero for Systems Code"):** page-atomic (`<= 256` lines, `<= 8` fns) `.oo` generation grounded in live `~/.openooda/cards/*.oot` (`OOCARD1`) cards, graded by `ooda-compiler check --error-format=json` + `ooda-verify cycle` (`quorum_mask=255`, anti-theater) + `OODA_LEAK_CHECK=1` + refusal suites.
   4. **Grammar-Guided Neuro-Symbolic Decoding in `ooda-inference`:** live `GBNF` + `OOCARD1` + active `CapReg64` logit masking making syntax errors, invented flags, and ungranted capability calls mathematically impossible.
   5. **One Base Model + Hot-Swappable 8-Hat LoRA Adapters** + continuous overnight homelab OS-delta self-play refreshes.
+- **7 Force-Multiplier Upgrades:**
+  1. **Multi-Token Prediction (MTP, 2–4 heads)** baked into pretraining for stronger multi-step planning + 2×–3× self-speculative decoding in `ooda-inference`.
+  2. **Compiler-Linearized & Repair-Trace Tuples:** `OOCARD1`/Academy header → `<= 256`-line `.oo` page; broken page + `ooda-compiler`/`ooda-verify` JSON → minimal patch; test-first synthesis; day-1 FIM.
+  3. **Deterministic `with_cap` OS Simulation Gym:** millions of seeded multi-turn OS ops, debugging, and attack-defense episodes for real autonomous operator training.
+  4. **Test-Time Compute Scaling + Verifier-Guided Search:** `fast` (<50 ms single pass), `standard` (full OODA loop), and `deep` (parallel candidates + compiler/8-hat falsification & self-repair).
+  5. **Hybrid Local/Global Attention (3:1/4:1)** with GQA, `QK-Norm`, and `Q8_0` KV cache for 64K–128K context on a single 16 GB GPU.
+  6. **Zero-Retrain Academy-Header & `OOCARD1` Episodic Memory** indexed in `ooda-database` via BLAKE3 (always-fresh repo/OS state between training waves).
+  7. **Anti-Bluffing / Probe-First GRPO Calibration:** penalize unverified claims/stubs; reward read-only verification probes before committing actions.
+- **Open English & STEM Pretraining Corpus (3-Stage Curriculum — zero gatekept base):**
+  - **English & General:** `FineWeb-Edu`, `Cosmopedia-v2`, Wikipedia, Project Gutenberg (ODC-By / Apache-2.0 / CC-BY / Public Domain).
+  - **Mathematics:** `FineMath`, `open-web-math`, `NuminaMath-CoT`, Lean 4 / Mathlib (verified with SymPy + Lean 4 during RL).
+  - **Physics & Engineering:** arXiv LaTeX (`physics`, `cond-mat`, `eess`, `cs`), OpenStax & LibreTexts (Physics, Circuits, Thermodynamics, Mechanics), USPTO open patents.
+  - **Chemistry:** OpenStax & LibreTexts (General & Organic Chemistry), PubChem / NIST, `allenai/peS2o`.
+  - **Biology:** PubMed Central Open Access (`pmc_oa`), `allenai/peS2o`, OpenStax & LibreTexts Biology & Biochemistry.
+  - **Code & openOODA:** permissive code (`the-stack-v2` permissive / Python-Edu) + full openOODA corpus + synthetic compiler/8-hat repair traces + `with_cap` sim.
+  - **3 Stages:** Stage 1 broad foundation pretraining → Stage 2 high-density textbook/STEM/openOODA LR annealing → Stage 3 multi-domain verifiable GRPO self-play.
 - **Security & Visibility Posture:** All tiers are unrestricted autonomous operators (OS/OCAP harness `CapReg64` / `ooda-authority` / `ooda-realms` / `FuelCap` / `Blackbox` is the sole hard security boundary). `openOODA/cortex-corpus` and `openOODA/ooda-bench` stay **PRIVATE**; final signed Apache-2.0 model GGUFs (`ooda-sign` `ML-DSA-87` + `SLH-DSA-SHAKE-256`) publish **PUBLICLY** at `v1.0`.
 - [ ] **C.0** **Hard Gate — Native From-Scratch Transformer Engine & Dynamic PACE L3 Scheduler in `ooda-inference`:** Build native custom transformer execution (GQA, RoPE, GeGLU/SwiGLU, `QK-Norm`, custom `.oo`-native tokenizer, `Q4_0`/`Q4_K_M` GEMV, `Q8_0` KV cache, live `GBNF`/`OOCARD1`/`CapReg64` neuro-symbolic logit masking, hot-swappable `<50 MB` LoRA adapter loader) plus a **hardware-agnostic dynamic PACE L3 scheduler** probing AMD/Intel/NVIDIA GPUs via universal **Vulkan SPIR-V** + optional **CUDA PTX** + **SIMD CPU fallback**.
 - [ ] **C.1** **Custom `.oo`-Native Tokenizer, Clean-Room Open Pretraining Corpus & `ooda-bench`:** Design single-token vocabulary for OODA phases (`<observe>`/`<orient>`/`<decide>`/`<act>`), trust-plane markers (`<trusted>`/`<untrusted>`/`<secret>`), capabilities, and `OOCARD1`. Assemble clean-room open pretraining corpus (FineWeb-Edu + permissive code + full openOODA corpus + synthetic `.oo` compiler/verifier traces, n-gram deduped, zero PII/secrets) and freeze private held-out `ooda-bench`.
