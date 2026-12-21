@@ -115,3 +115,18 @@ Single `cortex` transformer backbone + two lightweight modality codecs (~20M–1
 - **Colab GPUs:** Heavy Stage 1–3 pretraining, multimodal Waves `M1`–`M3`, and large GRPO waves running the self-contained pure-`.oo` `cortex-train` binary (`libcuda.so.1`/`libvulkan.so.1` only — zero Python/pip/conda; preemption-safe private HF checkpoints).
 - **Homelab Fleet:** `ringmaster` (2x RTX 4060 Ti 16 GB), `spotlight` (2x RTX 4060 Ti 16 GB), `starjammer` (RX 7900 XTX 24 GB + 125 GB RAM — full Vulkan SPIR-V train/serve parity), `zebes` (RTX 3060 12 GB) for `cortex-nano`, synthetic corpus generation, `ooda-compiler`/`ooda-verify` RL verifier farm, LoRA adapters, Ultra `2M` Split-KV serving, and overnight OS-delta refreshes.
 - **Reproducible Lineage, Visibility & Signing:** `openOODA/cortex-corpus` and `openOODA/ooda-bench` stay **PRIVATE**. Every checkpoint records a BLAKE3 training lineage ledger (corpus shard hashes, seed, verifier ledger). Final Apache-2.0 `OOCORTEX1` releases (plus optional GGUF export) are signed via `ooda-sign` (`ML-DSA-87` + `SLH-DSA-SHAKE-256`) and published to `openOODA/cortex-{nano,core,hats}`.
+
+## 9. Zero-Trust Continual Improvement Loop
+
+Owning every layer of the stack (`ooda-runtime`, `Blackbox` `.oot` traces, `ooda-database`, `ooda-sign`, `ooda-inference`, and `cortex-train`) enables continual improvement without catastrophic forgetting, secret leakage, or prompt-injection poisoning:
+
+- **Three-Speed Learning (Zero Catastrophic Forgetting):**
+  - **Fast (`0 ms`, zero weight edits):** BLAKE3-indexed `*.ookv` episodic/repo KV memory in `ooda-database`, auto-invalidated on file/card mutation.
+  - **Medium (idle-GPU / nightly, `<1 ms` swap):** Frozen base `OOCORTEX1` + verifier-gated `*.oolora` adapters (`~8–32 MB`) trained by `cortex evolve` via LoRA SFT + `with_cap` GRPO over verified `.oot` failure->fix traces mixed with a `~20%` golden replay buffer, hot-swapped atomically into `ooda-inference`.
+  - **Slow (periodic consolidation):** Distill/merge proven adapters into a new QAT `OOCORTEX1` minor checkpoint (`v1.x -> v1.(x+1)`), PQC-signed via `ooda-sign` (`ML-DSA-87` + `SLH-DSA-SHAKE-256`).
+- **2-Bit IFC Anti-Poisoning & Anti-Leak Scrubbing:** Any `.oot` trace span carrying `SECRET (11)` or unverified `UNTRUSTED (10)` provenance is mathematically stripped/excluded before entering `ooda-database`'s `experience_log` — secrets cannot enter weights and untrusted input cannot poison training.
+- **4-Gate Jailed Promotion & Auto-Rollback Ledger:** No `*.oolora` or base roll-up activates unless it passes inside a jailed `with_cap` sandbox:
+  1. `>=` baseline on the frozen golden `ooda-bench` regression suite.
+  2. Strictly higher verified pass rate on the target failure cluster.
+  3. `100%` pass on prompt-injection, `UNTRUSTED` isolation, and `SECRET` egress-zeroing refusal suites.
+  4. Reproducible `.oot` receipt + BLAKE3/`ooda-sign` signature pinned in `ooda-database` with one-command rollback to the previous pinned adapter.
