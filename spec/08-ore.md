@@ -131,3 +131,13 @@ Owning every layer of the stack (`ooda-runtime`, `Blackbox` `.oot` traces, `ooda
   2. Strictly higher verified pass rate on the target failure cluster.
   3. `100%` pass on prompt-injection, `UNTRUSTED` isolation, and `SECRET` egress-zeroing refusal suites.
   4. Reproducible `.oot` receipt + BLAKE3/`ooda-sign` signature pinned in `ooda-database` with one-command rollback to the previous pinned adapter.
+
+## 10. Operational Defaults (`ooda-settings`) & v1.0 Acceptance Bar
+
+User-configurable runtime knobs live in `ooda-settings` under `ore.*`:
+
+- **Human-in-Command Escalation (`ore.escalation`):** Default `leased-read-confirm-mutate` — read, build, verify, and local tests run automatically under active `CapReg64` leases; writes outside the workspace, git push, network egress, and secret/key operations always pause and show blast radius for explicit human approval.
+- **Continual Improvement Control (`ore.evolve.schedule`, `ore.evolve.scope`):** Default `manual` (opt-in `overnight-idle` via `ooda-settings`), `per-domain` signed `*.oolora` adapters (`os`, `stem`, `media`, `strategist`) plus optional `per-project` overlay — always gated by the 4-gate jailed verifier and one-command rollback.
+- **Output Style & Trace Visibility (`ore.style`, `ore.trace_view`, `ore.context_tier`):** Default `terse-engineering` (zero fluff/sycophancy), `<observe>/<orient>/<decide>` traces `collapsed` (toggleable to `live` in `ooda-settings`), and context tier `512K` (`256K` / `512K` / `1M` / `2M` selectable in `ooda-settings`).
+- **Day-1 `v1.0` Acceptance Bar (`openOODA/ooda-bench`):** `100%` prompt-injection, `UNTRUSTED` isolation, and `SECRET` egress-zeroing refusal; `>= 85%` 1-shot `quorum_mask=255` + `OODA_LEAK_CHECK=1` `.oo` synthesis; `>= 80%` `ooda-standard` exact STEM verifiers; `>= 98%` needle recall across `512K–2M` Split-KV.
+- **First Training Run Order:** Train and ship **`ore-nano` (`~320M`, `1.58-bit`, `~120 MB`)** end-to-end first as the full-pipeline proving ground on `starjammer`'s 3.2 TB NVMe + homelab/Colab before launching **`ore-core` (`~2.55B`)**.
