@@ -1,4 +1,4 @@
-# 08 — `openOODA/ore`: Ground-Up From-Scratch OODA Reasoning Engine (ORE)
+# 08 — `openOODA-system/ore`: Ground-Up From-Scratch OODA Reasoning Engine (ORE)
 
 > Self-contained v1.0 build specification for a dedicated `ore` agent — a human-directed **OODA Reasoning Engine (`ORE`)** for openOODA (not limited to language or any single modality; offloads intelligence and reasoning to a verified local engine on user command). **100% pure openOODA (`.oo`) from day 1**: zero external/gatekept base models and zero Python/PyTorch/external ML frameworks; pure-`.oo` `ore-train` builds the weights and `ooda-inference` runs them.
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | `ooda-inference` | Minimal-TCB, TPM2-attested inference, `OOORE1` direct NVMe-to-VRAM streaming, `*.ookv` precomputed KV pages, Multi-GPU Split-KV offload, `GBNF`/`OOCARD1`/`CapReg64` constrained decoding, LoRA hot-swap, `core/media/*` multimodal I/O, and GRPO rollout serving. | Zero training or autograd code inside the production runtime. |
 | `ooda-runtime` (`sat/gpu/*`) + `ooda-standard/hw/gpu/*` | Shared resident VRAM tensor pool (`res:*`, `4096` typed slots up to `16 GiB`, `128 GiB` budget), batched Tensor-Core GEMM (`NT`/`TN`/`NN`), FlashAttention fwd/bwd, Split-KV FlashDecoding, fused layer fwd/bwd kernels, 3D-RoPE, strict 2-bit IFC attention masking, BF16/FP16 mixed precision, dual STE `1.58-bit`/`Int4` kernels, GPU AdamW, timeline fences, and multi-GPU AllReduce. | **Full CUDA PTX + Vulkan SPIR-V parity** for both inference and training (`starjammer` RX 7900 XTX 24 GB trains and serves alongside NVIDIA nodes). |
-| `openOODA/ore` (`ore-train`) | Pure-`.oo` standalone repo (`core/tok/*`, `core/corpus/*`, `core/train/*`, `core/rl/*`, `core/export/*`) obeying the Power-of-2 Shape Ladder (`<= 256` lines/page). | Kept standalone (not in `catalog`/`ooda-package`) until `v1.0` models ship; validated by staged silicon gating (`BF16 K=1` -> `K=1..4` -> `1.58-bit` vs `Int4` QAT -> `IFC`) and finite-difference gradient parity (`max |analytic - numeric| < 1e-4`). |
+| `openOODA-system/ore` (`ore-train`) | Pure-`.oo` standalone repo (`core/tok/*`, `core/corpus/*`, `core/train/*`, `core/rl/*`, `core/export/*`) obeying the Power-of-2 Shape Ladder (`<= 256` lines/page). | Kept standalone (not in `catalog`/`ooda-package`) until `v1.0` models ship; validated by staged silicon gating (`BF16 K=1` -> `K=1..4` -> `1.58-bit` vs `Int4` QAT -> `IFC`) and finite-difference gradient parity (`max |analytic - numeric| < 1e-4`). |
 
 ## 2. Five Blue Ocean Architectural Pillars & ERRC Canvas
 

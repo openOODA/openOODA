@@ -108,9 +108,9 @@
 
 ---
 
-## Companion Model Track: `openOODA/ore` (100% Pure-`.oo` From-Scratch OODA-Native Multimodal LLM — `ore-train` + `ooda-inference`)
-- **Full Build Spec:** [spec/08-ore.md](spec/08-ore.md) (byte-identical mirror of `openOODA/ore/spec/architecture.md`).
-- **Component Boundary (`OWNS / DELEGATES / BOUNDARY`):** `ooda-inference` remains a minimal-TCB inference/rollout runtime (zero training code); `ooda-runtime` (`sat/gpu/*`) + `ooda-standard/hw/gpu/*` own shared CUDA PTX + Vulkan SPIR-V resident compute/training kernels (full parity so `starjammer` RX 7900 XTX 24 GB trains and serves alongside NVIDIA nodes); `openOODA/ore` stays standalone until `v1.0` models ship.
+## Companion Model Track: `openOODA-system/ore` (100% Pure-`.oo` From-Scratch OODA-Native Multimodal Reasoning Engine — `ore-train` + `ooda-inference`)
+- **Full Build Spec:** [spec/08-ore.md](spec/08-ore.md) (byte-identical mirror of `openOODA-system/ore/spec/architecture.md`).
+- **Component Boundary (`OWNS / DELEGATES / BOUNDARY`):** `ooda-inference` remains a minimal-TCB inference/rollout runtime (zero training code); `ooda-runtime` (`sat/gpu/*`) + `ooda-standard/hw/gpu/*` own shared CUDA PTX + Vulkan SPIR-V resident compute/training kernels (full parity so `starjammer` RX 7900 XTX 24 GB trains and serves alongside NVIDIA nodes); `openOODA-system/ore` stays standalone until `v1.0` models ship.
 - **Lineup (100% From-Scratch Owned Weights, Apache-2.0, zero external/gatekept base model, zero Python/PyTorch):**
   - `ore-nano` (`~320M`, `d=1024`, `16` heads, `4` KV, `head_dim=64`, `ffn=3072`, `12L = Prelude 2 + Core 8xK + Coda 2`, `3` global, native `1.58-bit` ternary `~120 MB`): `<5 ms` TTFT reflex, FIM, 24/7 OS watchdog, speculative drafter.
   - `ore-core` (`~2.55B`, `d=3072`, `24` heads, `4` KV, `head_dim=128`, `ffn=8192`, `24L = Prelude 2 + Core 20xK + Coda 2`, `6` global, `1.58-bit`/Int4 decided on `10M` gate, `~0.6–1.4 GB`): flagship autonomous OS, STEM, `.oo`, and multimodal operator.
