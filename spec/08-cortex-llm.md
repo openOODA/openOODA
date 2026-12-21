@@ -1,13 +1,13 @@
-# 08 — `openOODA/cortex`: Ground-Up From-Scratch OODA-Native Multimodal LLM
+# 08 — `openOODA/cortex`: Ground-Up From-Scratch OODA Reasoning Engine (ORE)
 
-> Self-contained v1.0 build specification for a dedicated `cortex` agent — **100% pure openOODA (`.oo`) from day 1**. Zero external/gatekept base models and zero Python/PyTorch/external ML frameworks; pure-`.oo` `cortex-train` builds the weights and `ooda-inference` runs them.
+> Self-contained v1.0 build specification for a dedicated `cortex` agent — a human-directed **OODA Reasoning Engine (`ORE`)** for openOODA (not limited to language or any single modality; offloads intelligence and reasoning to a verified local engine on user command). **100% pure openOODA (`.oo`) from day 1**: zero external/gatekept base models and zero Python/PyTorch/external ML frameworks; pure-`.oo` `cortex-train` builds the weights and `ooda-inference` runs them.
 
 ## 1. Mission, Lineup & Component Boundary
 
 | Model | Params & Budget | Role | Primary Hardware |
 |---|---|---|---|
 | `cortex-nano` | `~320M` unique params (`d=1024`, `16` heads, `4` KV, `head_dim=64`, `ffn=3072`, `12L = Prelude 2 + Core 8xK + Coda 2`, `3` global), native `1.58-bit` ternary (`~120 MB` VRAM/RAM, `<5 ms` TTFT) | Always-resident reflex: FIM/autocomplete, 24/7 OS defense watchdog, speculative drafter for `cortex-core`, `<untrusted>` sanitizer. | Homelab (`ringmaster`/`spotlight`/`starjammer`/`zebes`) & iGPUs |
-| `cortex-core` | `~2.55B` unique params (`d=3072`, `24` heads, `4` KV, `head_dim=128`, `ffn=8192`, `24L = Prelude 2 + Core 20xK + Coda 2`, `6` global), native `1.58-bit`/Int4 (`10M` gate picks winner, `~0.6–1.4 GB` VRAM, recurrent depth `K=1..16`) | Flagship ground-up autonomous OS, STEM, `.oo`, and multimodal systems operator. | Colab GPUs + Homelab |
+| `cortex-core` | `~2.55B` unique params (`d=3072`, `24` heads, `4` KV, `head_dim=128`, `ffn=8192`, `24L = Prelude 2 + Core 20xK + Coda 2`, `6` global), native `1.58-bit`/Int4 (`10M` gate picks winner, `~0.6–1.4 GB` VRAM, recurrent depth `K=1..16`) | Flagship ground-up human-directed OODA Reasoning Engine (`ORE`) for OS, STEM, `.oo`, and multimodal work. | Colab GPUs + Homelab |
 | **Adversarial 8-Hat & Strategist LoRAs** | `<16–50 MB` each (`<1 ms` swap) | Single-VRAM self-falsification loop on one resident base model: `Builder` -> `Red/Black Attacker` -> `Invariant Auditor` -> `Blue Ocean ERRC Architect`. | Single 16 GB GPU |
 
 ### Clean Component Boundary (`OWNS / DELEGATES / BOUNDARY`)
@@ -49,14 +49,15 @@ With hybrid `4:1` local/global GQA (`n_kv_heads=4`, `head_dim=128`, `18` local s
 - **Split-KV FlashDecoding Protocol:** GPU 0 broadcasts query `Q` (`~4 KB`); each GPU computes partial FlashAttention `(O_i, lse_i)` over its KV shard in parallel and returns `~4 KB`; GPU 0 merges via exact online-softmax log-sum-exp (`~8 KB/global-layer/tok` transfer, `2x` aggregate KV bandwidth, scales beyond `2M` across 4x GPUs).
 - **Long-Context Stability:** YaRN / NTK-aware 3D-RoPE scaling + logarithmic attention-temperature scaling (`s * log(L)`), trained progressively `4K` -> `32K` -> `128K` -> `512K`–`2M`.
 
-## 4. Four Native Cognitive Frameworks
+## 4. Five Native Reasoning Frameworks
 
 Baked directly into `<orient>` / `<decide>` reasoning traces and GRPO reward functions (never left to fragile system prompts):
 
-1. **Zero Trust:** Default-deny authority, 2-bit token-level provenance tags, explicit minimum `CapReg64` masks and blast radius in `<decide>`, red-team failure pairs (confused deputy, TOCTOU, path traversal, unaligned reads, hidden prompt injections), and probe-before-trust rewards.
-2. **First Principles:** `<orient>` explicitly emits `INVARIANTS` (physics, math, byte/memory/bandwidth limits, crypto guarantees, capability lattice), `ASSUMPTIONS_DROPPED` (POSIX habits and legacy defaults), and `MINIMAL_MECHANISM` derived directly from invariants.
-3. **Systems Design:** Explicit `OWNS / DELEGATES / BOUNDARY` contracts, quantitative budgets (RAM, VRAM, `.text` ceiling, wakeups, tail latency), and survival under the seeded `with_cap` fault-injection gym (`ENOSPC`, `ENOMEM`, `EIO`, power-cut, packet drop, Byzantine peer, `OODA_LEAK_CHECK=1`).
-4. **Blue Ocean Opening Discovery (ERRC Canvas):** Dedicated **Strategist / Architect LoRA** trained with Eliminate–Reduce–Raise–Create teardowns of real breakthroughs and multi-axis quantitative scoring (eliminates a real legacy bottleneck, obeys physics/budgets, passes Zero-Trust boundary audit, beats baseline on benchmark).
+1. **OODA & Energy–Maneuverability (E–M) Theory:** Boyd's Observe–Orient–Decide–Act tempo, Energy–Maneuverability (`P_s` specific excess energy / compute-vs-budget tradeoff under `FuelCap`), Destruction & Creation (analysis/synthesis), and explicit human-in-command delegation.
+2. **Zero Trust:** Default-deny authority, 2-bit token-level provenance tags, explicit minimum `CapReg64` masks and blast radius in `<decide>`, red-team failure pairs (confused deputy, TOCTOU, path traversal, unaligned reads, hidden prompt injections), and probe-before-trust rewards.
+3. **First Principles:** `<orient>` explicitly emits `INVARIANTS` (physics, math, byte/memory/bandwidth limits, crypto guarantees, capability lattice), `ASSUMPTIONS_DROPPED` (POSIX habits and legacy defaults), and `MINIMAL_MECHANISM` derived directly from invariants.
+4. **Systems Design:** Explicit `OWNS / DELEGATES / BOUNDARY` contracts, quantitative budgets (RAM, VRAM, `.text` ceiling, wakeups, tail latency), and survival under the seeded `with_cap` fault-injection gym (`ENOSPC`, `ENOMEM`, `EIO`, power-cut, packet drop, Byzantine peer, `OODA_LEAK_CHECK=1`).
+5. **Blue Ocean Strategy (ERRC Canvas):** Dedicated **Strategist / Architect LoRA** trained with Eliminate–Reduce–Raise–Create teardowns of real breakthroughs and multi-axis quantitative scoring (eliminates a real legacy bottleneck, obeys physics/budgets, passes Zero-Trust boundary audit, beats baseline on benchmark).
 
 ## 5. Seven Force-Multiplier Upgrades
 
