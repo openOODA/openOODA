@@ -109,6 +109,9 @@
 ---
 
 ## Companion Model Track: `openOODA/cortex` (Ground-Up From-Scratch OODA-Native OS & Systems LLM — Zero Gatekept Base, Native Vulkan/CUDA/CPU via `ooda-inference`)
+- **Full Build Spec:** [spec/08-cortex-llm.md](spec/08-cortex-llm.md) (self-contained blueprint for a dedicated `cortex` agent).
+- **4 Native Cognitive Frameworks (baked into `<orient>`/`<decide>` traces & GRPO):** Zero Trust (default-deny, provenance tags, explicit `CapReg64`, probe-before-trust), First Principles (hard invariants vs inherited conventions), Systems Design (`OWNS/DELEGATES/BOUNDARY`, budgets, `with_cap` chaos gym), and Blue Ocean Opening Discovery (ERRC Eliminate–Reduce–Raise–Create canvas + Strategist LoRA).
+- **Unified Multimodal I/O (Waves `M1`–`M3`, `core/media/*` in `ooda-inference`):** Single `cortex` backbone + lightweight patch/FSQ-VQ visual & stereo RVQ audio codecs — `M1` Vision-IN + Audio-IN, `M2` Full-Duplex Speech/SFX/Music + MIDI/ABC OUT, `M3` Transfusion/Flow-Matching Pictures & Video OUT (capability-gated via `FrameCap`/`CameraCap`/`AudioInCap`/`AudioOutCap`; all external media enters on `<untrusted>`).
 - **Lineup (100% From-Scratch Owned Weights, Apache-2.0, zero external/gatekept base model):**
   - `cortex-nano` (`300M–500M` params): custom `.oo`-native tokenizer + transformer trained from random weights first (sub-10ms local FIM/autocomplete, 24/7 OS security watchdog, speculative drafter).
   - `cortex-core` (`1.5B–3B` params): flagship ground-up from-scratch autonomous OS & `.oo` systems operator, trained across **Colab GPUs** + **Homelab** (`ringmaster` 2× RTX 4060 Ti 32 GB + `spotlight` 2× RTX 4060 Ti 32 GB + `starjammer` RX 7900 + `zebes` RTX 3060).
