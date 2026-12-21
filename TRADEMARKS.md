@@ -2,7 +2,7 @@
 
 ## Code License vs. Brand Name
 
-All openOODA source code is licensed permissively under **`Apache-2.0 WITH LLVM-exception`** (see [`LICENSE`](LICENSE)). You are free to fork, modify, embed, redistribute, and ship commercial or proprietary systems built from openOODA source code or compiled with `ooda-compiler`.
+All openOODA source code is licensed permissively under **`Apache-2.0`** (see [`LICENSE`](LICENSE)). You are free to fork, modify, embed, redistribute, and ship commercial or proprietary systems built from openOODA source code or compiled with `ooda-compiler`.
 
 Apache-2.0 explicitly does **not** grant trademark rights to use the **"openOODA"** name, wordmarks, or official logos (`openOODA`, `openOODA-core`, `openOODA-system`, `openOODA-apps`, `openOODA-games`, and the `@openOODA/.github/brand` SVGs) to endorse or represent modified binaries or forks as official openOODA releases.
 
