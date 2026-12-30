@@ -32,10 +32,10 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | Organization | Packages | Repos | Members |
 | :--- | :---: | :---: | :--- |
 | **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
-| **Core** `@openOODA-core` | `16` | `17` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version` + `.github` |
+| **Core** `@openOODA-core` | `16` | `17` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-cartridge`, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-forge`, `ooda-language`, `ooda-loop`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-simulation`, `ooda-standard`, `ooda-verify`, `ooda-version` + `.github` |
 | **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell, OS & Desktop (`15`): `ooda-compositor`, `ooda-dashboard`, `ooda-greeter`, `ooda-linux`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
 | **Apps** `@openOODA-apps` | `18` | `19` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
-| **Games** `@openOODA-games` | `6` | `7` | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` (`ooda-engine` moved to `@openOODA-core`) |
+| **Games** `@openOODA-games` | `6` | `7` | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` (`ooda-simulation` moved to `@openOODA-core`) |
 
 **Fleet Census**: `69` active product packages (`16` core + `29` system + `18` apps + `6` games) + `4` `@openOODA`
 umbrella repos = `73` product+platform repos; plus `5` `.github` org-profile repos = `78` total
@@ -48,20 +48,21 @@ repos across the 5 canonical organizations.
   portal, firewall, health, local OS settings/daemon IPC).
 - **Brainstem / Blood-Brain Barrier (`ooda-bridge`, `@openOODA-core`, Tier 1)**: Portable user-space
   translator/router sitting on top of the spine (and standalone on non-openOODA Linux), owning
-  external/foreign/AI/container/network protocols (`ooda-ore` <-> `ooda-knowledge` Knowledge Carts,
-  `ooda-inference`, `ooda-torch`, MCP, warm LSP via `ooda-language`, coding CLIs `devin`/`mcode`/
+  external/foreign/AI/container/network protocols (`ooda-loop` <-> `ooda-cartridge` Knowledge Carts,
+  `ooda-engine`, `ooda-forge`, MCP, warm LSP via `ooda-language`, coding CLIs `devin`/`mcode`/
   `vibe`/`grok`, container services `ollama:11434`/`comfyui:8188`/`invokeai:9091` [avoiding Fedora
   Cockpit `:9090`], and multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with
   `IFC 0..3` taint latch and `ooda-vault` secret redaction.
 - **`400xx` OODA 4-Phase Master Port Registry ([`cards/ports.md`](cards/ports.md), `ooda-standard/net/ports_grp/ports.oo`)**:
-  `4001x` **Observe** (`40010` `ooda-dashboard`, `40011` `ooda-health`/`seat0-status`, `40012` `ooda-knowledge`, `40013` reserved `ooda-monitor`/`ooda-audit`, `40014` `ooda-database` [`127.0.0.1` default]);
+  `4001x` **Observe** (`40010` `ooda-dashboard`, `40011` `ooda-health`/`seat0-status`, `40012` `ooda-cartridge`, `40013` reserved `ooda-monitor`/`ooda-audit`, `40014` `ooda-database` [`127.0.0.1` default]);
   `4002x` **Orient** (`40020` `ooda-bridge` optional TCP, `40021` `ooda-connect daemon` [`:443` stealth TLS option], `40022` `ooda-connect mesh`, `40023` `ooda-connect relay`, `40024` `ooda-connect dns`, `40025` `ooda-language` optional TCP);
-  `4003x` **Decide** (`40030` `ooda-inference`, `40031` `ooda-inference` mesh worker, `40032` `ooda-torch`, `40033` reserved `ooda-ore`);
+  `4003x` **Decide** (`40030` `ooda-engine`, `40031` `ooda-engine` mesh worker, `40032` `ooda-forge`, `40033` reserved `ooda-loop`);
   `4004x` **Act** (`127.0.0.1`-only default: `40040` `ooda-portal`, `40041` `ooda-realms`, `40042` `ooda-settings`, `40043` `ooda-ocode`, `40044` `ooda-frame`).
   Local-only IPC (`ooda-bus` VMO/`AF_UNIX`, `~/.openooda/run/bridge.sock`, `~/.openooda/run/ooda-language.sock`) never binds ambient TCP.
-- Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`, `ooda-interface`,
-  `ooda-2d`, `ooda-3d`, `ooda-4d`) must not be wired as new targets; use `ooda-bridge`,
-  `ooda-inference` / `ollama`, `ooda-realms`, `ooda-frame`, and `ooda-engine` respectively.
+- Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-inference`, `ooda-knowledge`,
+  `ooda-ore`, `ooda-torch`, `ooda-container`, `ooda-interface`, `ooda-2d`, `ooda-3d`, `ooda-4d`)
+  must not be wired as new targets; use `ooda-bridge`, `ooda-engine` / `ollama`, `ooda-cartridge`,
+  `ooda-loop`, `ooda-forge`, `ooda-realms`, `ooda-frame`, and `ooda-simulation` respectively.
 
 ## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
 
@@ -116,16 +117,16 @@ full ecosystem tool execution:
 | **Type-check `.oo` file with `ooda-compiler`** | `ooda-compiler check <file>` | `ooda_compiler_check` | `ooda.check` |
 | **Run 8-Hat verification cycle (`quorum_mask=255`)** | `ooda-verify cycle <repo> --json` | `ooda_verify` | `ooda.verify` |
 | **Audit host-OS adapter boundary (zero OS plumbing in apps)** | `ooda-verify portability <repo> --json` | `ooda_verify` | `ooda.verify` |
-| **Run local/fleet GPU inference (`ooda-inference`)** | `ooda-inference run <prompt>` | `ooda_inference_run` / `ooda_inference_models` / `ooda_ore_reason` | — |
-| **Query Knowledge Carts (`ooda-knowledge`)** | `ooda-knowledge route <dir> <q>` | `ooda_knowledge_query` / `ooda_knowledge_verify` | — |
+| **Run local/fleet GPU inference (`ooda-engine`)** | `ooda-engine run <prompt>` | `ooda_engine_run` / `ooda_engine_models` / `ooda_loop_reason` | — |
+| **Query Knowledge Carts (`ooda-cartridge`)** | `ooda-cartridge route <dir> <q>` | `ooda_cartridge_query` / `ooda_cartridge_verify` | — |
 | **Apply deterministic source fixer** | `ooda fix <file> --yes` | — | `ooda.fix` |
 
 - **Brainstem Gateway (`ooda-bridge`)**:
   `ooda-bridge serve` (stdio) and `ooda-bridge daemon` (`AF_UNIX`) sit on top of the `ooda-bus`
   Spine and expose the built-in tools (`get_orientation`, `ooda_card`, `ooda_verify`,
   `ooda_package_list`, `ooda_compiler_check`, `ooda_language_{symbols,def,refs,search_std,shape,outline}`,
-  `ooda_knowledge_{verify,query}`, `ooda_ore_{status,reason}`, `ooda_inference_{models,run,route}`,
-  `ooda_torch_probe`, `list_agents`, `run_{mcode,vibe,devin,grok}`,
+  `ooda_cartridge_{verify,query}`, `ooda_loop_{status,reason}`, `ooda_engine_{models,run,route}`,
+  `ooda_forge_probe`, `list_agents`, `run_{mcode,vibe,devin,grok}`,
   `bridge_{services,health,connect}`, `container_{ollama,comfyui,invokeai}`), loading
   `~/.openooda/agents/*.oot` drop-ins with `IFC 0..3` taint latch and `ooda-vault` secret redaction.
   Register `ooda-bridge` in any JSON MCP client config via `ooda-bridge connect <config.json>`.

@@ -2,7 +2,7 @@
 
 1. **Find Where Code Belongs (Never Duplicate Repos)**:
    - Run `ooda about` (lists the 5 canonical organizations) or `ooda search <keyword>` before writing code.
-   - Route UI/viewport work to `ooda-frame` (`@openOODA-apps`, `.oot` definitions + `audit-ui`), simulation/game work to `@openOODA-core/ooda-engine` (4 pipelines + `ooda-network` netlock), and original games to `@openOODA-games` (`ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`).
+   - Route UI/viewport work to `ooda-frame` (`@openOODA-apps`, `.oot` definitions + `audit-ui`), simulation/game work to `@openOODA-core/ooda-simulation` (4 pipelines + `ooda-network` netlock), and original games to `@openOODA-games` (`ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`).
    - Add new features as clean subcommands inside the canonical domain binary (`<binary> <subcommand>`), never via `--mode`/`--persona` flags or symlinks.
 
 2. **Standard Repository Anatomy (`<= 32` `.oo` Pages, `<= 8` Entries/Dir)**:

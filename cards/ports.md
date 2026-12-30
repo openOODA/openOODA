@@ -9,7 +9,7 @@ Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phas
 | :---: | :---: | :--- | :--- | :--- |
 | **`40010`** | TCP | `ooda-dashboard` | `openOODA-system/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
 | **`40011`** | TCP | `ooda-health` | `openOODA-system/ooda-health` | Single listener serving node health & `seat0-status` route |
-| **`40012`** | TCP | `ooda-knowledge` | `openOODA-core/ooda-knowledge` | Verified `OOCART2` / `OOSIM512` retrieval service |
+| **`40012`** | TCP | `ooda-cartridge` | `openOODA-core/ooda-cartridge` | Verified `OOCART2` / `OOSIM512` retrieval service |
 | **`40013`** | TCP | *reserved* (`ooda-monitor` / `ooda-audit`) | `@openOODA-system` | Reserved Observe-phase audit collector |
 | **`40014`** | TCP | `ooda-database` | `openOODA-core/ooda-database` | `127.0.0.1` default; opt-in tailnet for SQL/KV replication |
 
@@ -24,14 +24,14 @@ Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phas
 | **`40024`** | UDP/TCP | `ooda-connect dns` | `openOODA-system/ooda-connect` | Split-horizon upstream for `systemd-resolved` (`127.0.0.53:53`); never fights `:53` |
 | **`40025`** | TCP | `ooda-language` *(opt-in TCP)* | `openOODA-core/ooda-language` | Default stays local `AF_UNIX` `~/.openooda/run/ooda-language.sock` |
 
-## 3. `4003x` — Phase 3: Decide (ORE Reasoning, Inference & Training)
+## 3. `4003x` — Phase 3: Decide (Loop Reasoning, Engine Inference & Forge Training)
 
 | Port | Proto | Service | Repo | Transport / Posture |
 | :---: | :---: | :--- | :--- | :--- |
-| **`40030`** | TCP | `ooda-inference` | `openOODA-core/ooda-inference` | Primary ORE / native model inference HTTP & SSE server |
-| **`40031`** | TCP | `ooda-inference` *(mesh worker)* | `openOODA-core/ooda-inference` | Distributed tensor/pipeline worker lane |
-| **`40032`** | TCP | `ooda-torch` | `openOODA-core/ooda-torch` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
-| **`40033`** | TCP | *reserved* (`ooda-ore`) | `openOODA-core/ooda-ore` | Reserved standalone ORE coordinator |
+| **`40030`** | TCP | `ooda-engine` | `openOODA-core/ooda-engine` | Primary ORE / native model inference HTTP & SSE server |
+| **`40031`** | TCP | `ooda-engine` *(mesh worker)* | `openOODA-core/ooda-engine` | Distributed tensor/pipeline worker lane |
+| **`40032`** | TCP | `ooda-forge` | `openOODA-core/ooda-forge` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
+| **`40033`** | TCP | *reserved* (`ooda-loop`) | `openOODA-core/ooda-loop` | Reserved standalone OODA Loop coordinator |
 
 ## 4. `4004x` — Phase 4: Act (Portals, Realms, Settings & Creative Surfaces)
 

@@ -27,14 +27,14 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
 - **Core Toolchain & Bootstrap (11 non-ORE + 5 ORE):**
   `install`, `ooda`, `ooda-compiler`, `ooda-runtime`, `ooda-standard`,
   `ooda-package`, `ooda-language`, `ooda-verify`, `ooda-sign`, `ooda-bridge` *(Brainstem)*,
-  `ooda-version` *(+ ORE & Engine: `ooda-database`, `ooda-engine`, `ooda-inference`,
-  `ooda-knowledge`, `ooda-ore`, `ooda-torch`)*.
+  `ooda-version` *(+ AI, Loop & Simulation: `ooda-cartridge`, `ooda-database`, `ooda-engine`,
+  `ooda-forge`, `ooda-loop`, `ooda-simulation`)*.
 - **User Apps (14):**
   `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-frame`,
   `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`,
   `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
 - **Engines & Games (5):**
-  `ooda-corsair` (`ooda-engine` moved to `@openOODA-core`; `ooda-2d`/`3d`/`4d` folded into `ooda-engine`).
+  `ooda-corsair` (`ooda-simulation` moved to `@openOODA-core`; `ooda-2d`/`3d`/`4d` folded into `ooda-simulation`).
 - **Cross-Platform Security, Mesh & Utility (10):**
   `ooda-archive`, `ooda-connect`, `ooda-dashboard`, `ooda-os` *(host ISO
   builder/verifier/smoke-gate)*, `ooda-screensaver`, `ooda-shell`,
