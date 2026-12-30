@@ -34,7 +34,7 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
   `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`,
   `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
 - **Engines & Games (5):**
-  `ooda-2d`, `ooda-3d`, `ooda-4d`, `ooda-corsair`, `ooda-engine`.
+  `ooda-corsair` (`ooda-engine` moved to `@openOODA-core`; `ooda-2d`/`3d`/`4d` folded into `ooda-engine`).
 - **Cross-Platform Security, Mesh & Utility (10):**
   `ooda-archive`, `ooda-connect`, `ooda-dashboard`, `ooda-os` *(host ISO
   builder/verifier/smoke-gate)*, `ooda-screensaver`, `ooda-shell`,

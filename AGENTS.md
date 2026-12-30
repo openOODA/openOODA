@@ -34,7 +34,7 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | **Core** `@openOODA-core` | `11` | `12` | `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-interface`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version` + `.github` |
 | **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-container`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`; Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data`, `ooda-database`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-inference`; Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
 | **Apps** `@openOODA-apps` | `15` | `16` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
-| **Games** `@openOODA-games` | `6` | `7` | `ooda-capella`, `ooda-engine`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` |
+| **Games** `@openOODA-games` | `5` | `6` | `ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` |
 
 **Fleet Census**: `61` product packages (`11` core + `29` system + `15` apps + `6` games) + `4` `@openOODA`
 umbrella repos = `65` product+platform repos; plus `5` `.github` org-profile repos = `70` total
