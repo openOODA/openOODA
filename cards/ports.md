@@ -1,49 +1,52 @@
 # ports.md — IANA-Style `400xx` OODA 4-Phase Master Port Registry (`ooda ports`)
 
 Canonical port & local-IPC allocation across the openOODA stack (`ooda-standard/net/ports_grp/ports.oo`).
-Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phase block (Tailscale `100.x.y.z` or `127.0.0.1` by default, never ambient `0.0.0.0` without explicit opt-in).
+Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phase block (never ambient `0.0.0.0` without explicit opt-in). Fleet-eligible services (`4001x`–`4003x`) bind Tailscale `100.x.y.z` or `127.0.0.1`; host-local Act surfaces (`4004x`) bind **`127.0.0.1` only** by default (remote control traverses `ooda-connect` `:40021` or `ooda-bridge`).
 
 ## 1. `4001x` — Phase 1: Observe (Telemetry, Consoles & Cart Retrieval)
 
-| Port | Service | Repo | Transport / Posture |
-| :---: | :--- | :--- | :--- |
-| **`40010`** | `ooda-dashboard` | `openOODA-system/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
-| **`40011`** | `ooda-health` / `seat0-status` | `openOODA-system/ooda-health` | Local/tailnet node health & seat telemetry |
-| **`40012`** | `ooda-knowledge` | `openOODA-core/ooda-knowledge` | Verified `OOCART2` / `OOSIM512` retrieval service |
-| **`40013`** | *reserved* (`ooda-monitor` / `ooda-audit`) | `@openOODA-system` | Reserved Observe-phase audit collector |
+| Port | Proto | Service | Repo | Transport / Posture |
+| :---: | :---: | :--- | :--- | :--- |
+| **`40010`** | TCP | `ooda-dashboard` | `openOODA-system/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
+| **`40011`** | TCP | `ooda-health` | `openOODA-system/ooda-health` | Single listener serving node health & `seat0-status` route |
+| **`40012`** | TCP | `ooda-knowledge` | `openOODA-core/ooda-knowledge` | Verified `OOCART2` / `OOSIM512` retrieval service |
+| **`40013`** | TCP | *reserved* (`ooda-monitor` / `ooda-audit`) | `@openOODA-system` | Reserved Observe-phase audit collector |
+| **`40014`** | TCP | `ooda-database` | `openOODA-core/ooda-database` | `127.0.0.1` default; opt-in tailnet for SQL/KV replication |
 
 ## 2. `4002x` — Phase 2: Orient (Brainstem, Mesh, Connectors & Warm LSP)
 
-| Port | Service | Repo | Transport / Posture |
-| :---: | :--- | :--- | :--- |
-| **`40020`** | `ooda-bridge` *(optional TCP)* | `openOODA-core/ooda-bridge` | Default stays local `AF_UNIX` `~/.openooda/run/bridge.sock` |
-| **`40021`** | `ooda-connect daemon` | `openOODA-system/ooda-connect` | OOH2 unprivileged peer daemon (`:443` stays stealth TLS option) |
-| **`40022`** | `ooda-connect mesh` | `openOODA-system/ooda-connect` | OOM2 overlay mesh gossip & peer discovery |
-| **`40023`** | `ooda-connect relay` | `openOODA-system/ooda-connect` | Authenticated NAT/DERP-free OOH2 relay |
-| **`40024`** | `ooda-connect dns` | `openOODA-system/ooda-connect` | Split-horizon mesh name resolver |
-| **`40025`** | `ooda-language` *(optional TCP)* | `openOODA-core/ooda-language` | Default stays local `AF_UNIX` `~/.openooda/run/ooda-language.sock` |
+| Port | Proto | Service | Repo | Transport / Posture |
+| :---: | :---: | :--- | :--- | :--- |
+| **`40020`** | TCP | `ooda-bridge` *(opt-in TCP)* | `openOODA-core/ooda-bridge` | Default stays local `AF_UNIX` `~/.openooda/run/bridge.sock` |
+| **`40021`** | TCP | `ooda-connect daemon` | `openOODA-system/ooda-connect` | OOH2 unprivileged peer daemon (`:443` stealth TLS is opt-in outside `ooda_port_validate`'s `400xx` block) |
+| **`40022`** | TCP/UDP | `ooda-connect mesh` | `openOODA-system/ooda-connect` | OOM2 overlay mesh gossip & peer discovery |
+| **`40023`** | TCP/UDP | `ooda-connect relay` | `openOODA-system/ooda-connect` | Authenticated NAT/DERP-free OOH2 relay |
+| **`40024`** | UDP/TCP | `ooda-connect dns` | `openOODA-system/ooda-connect` | Split-horizon upstream for `systemd-resolved` (`127.0.0.53:53`); never fights `:53` |
+| **`40025`** | TCP | `ooda-language` *(opt-in TCP)* | `openOODA-core/ooda-language` | Default stays local `AF_UNIX` `~/.openooda/run/ooda-language.sock` |
 
 ## 3. `4003x` — Phase 3: Decide (ORE Reasoning, Inference & Training)
 
-| Port | Service | Repo | Transport / Posture |
-| :---: | :--- | :--- | :--- |
-| **`40030`** | `ooda-inference` | `openOODA-core/ooda-inference` | Primary ORE / native model inference HTTP & SSE server |
-| **`40031`** | `ooda-inference` *(mesh worker)* | `openOODA-core/ooda-inference` | Distributed tensor/pipeline worker lane |
-| **`40032`** | `ooda-torch` | `openOODA-core/ooda-torch` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
-| **`40033`** | *reserved* (`ooda-ore`) | `openOODA-core/ooda-ore` | Reserved standalone ORE coordinator |
+| Port | Proto | Service | Repo | Transport / Posture |
+| :---: | :---: | :--- | :--- | :--- |
+| **`40030`** | TCP | `ooda-inference` | `openOODA-core/ooda-inference` | Primary ORE / native model inference HTTP & SSE server |
+| **`40031`** | TCP | `ooda-inference` *(mesh worker)* | `openOODA-core/ooda-inference` | Distributed tensor/pipeline worker lane |
+| **`40032`** | TCP | `ooda-torch` | `openOODA-core/ooda-torch` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
+| **`40033`** | TCP | *reserved* (`ooda-ore`) | `openOODA-core/ooda-ore` | Reserved standalone ORE coordinator |
 
 ## 4. `4004x` — Phase 4: Act (Portals, Realms, Settings & Creative Surfaces)
 
-| Port | Service | Repo | Transport / Posture |
-| :---: | :--- | :--- | :--- |
-| **`40040`** | `ooda-portal` | `openOODA-system/ooda-portal` | Capability-gated desktop/file/URI portal |
-| **`40041`** | `ooda-realms` | `openOODA-system/ooda-realms` | Isolated realm/sandbox supervisor |
-| **`40042`** | `ooda-settings` | `openOODA-system/ooda-settings` | Declarative system & policy configuration service |
-| **`40043`** | `ooda-ocode` | `openOODA-apps/ooda-ocode` | Agentic coding studio local companion endpoint |
-| **`40044`** | `ooda-frame` | `openOODA-apps/ooda-frame` | Morphic visual canvas & live media endpoint |
+| Port | Proto | Service | Repo | Transport / Posture |
+| :---: | :---: | :--- | :--- | :--- |
+| **`40040`** | TCP | `ooda-portal` | `openOODA-system/ooda-portal` | `127.0.0.1` only; capability-gated desktop/file/URI portal |
+| **`40041`** | TCP | `ooda-realms` | `openOODA-system/ooda-realms` | `127.0.0.1` only; isolated realm/sandbox supervisor |
+| **`40042`** | TCP | `ooda-settings` | `openOODA-system/ooda-settings` | `127.0.0.1` only; declarative system & policy configuration service |
+| **`40043`** | TCP | `ooda-ocode` | `openOODA-apps/ooda-ocode` | `127.0.0.1` only; agentic coding studio local companion endpoint |
+| **`40044`** | TCP | `ooda-frame` | `openOODA-apps/ooda-frame` | `127.0.0.1` only; morphic visual canvas & live media endpoint |
 
 ## 5. External Containers (Documented, Not Owned) & Local-Only IPC Law
 
-- **External Containers**: `11434` **Ollama**, `9091` **InvokeAI** *(explicitly avoids Fedora Cockpit `:9090`)*, `8188` **ComfyUI** — bridged strictly through `ooda-bridge` under `IFC <= 2`.
-- **Local-Only IPC (Never TCP)**: `ooda-bus` (**Spine**: VMO rings & `AF_UNIX` only, never network-exposed), `ooda-bridge` (`~/.openooda/run/bridge.sock`), and `ooda-language` (`~/.openooda/run/ooda-language.sock`).
-- **Linux Ephemeral Port Reservation**: Because Linux's default `net.ipv4.ip_local_port_range` (`32768 60999`) overlaps `40010–40049`, reserve the block via `sysctl -w net.ipv4.ip_local_reserved_ports=40010-40049` (persisted in `/etc/sysctl.d/90-ooda-ports.conf`) so outbound ephemeral sockets never collide with restarting `400xx` daemons.
+- **External Containers**: `11434/tcp` **Ollama**, `9091/tcp` **InvokeAI** *(explicitly avoids Fedora Cockpit `:9090`)*, `8188/tcp` **ComfyUI** — bridged strictly through `ooda-bridge` under `IFC <= 2`.
+- **Strictly Local-Only IPC (Never TCP)**: `ooda-bus` (**Spine**: VMO rings & `AF_UNIX` only, never network-exposed), `ooda-compiler` (`~/.openooda/run/ooda-compiler.sock`, mode `0600`, mutual kernel `SO_PEERCRED`, zero `NetCap`/`TcpCap`), `ooda-greeter` / `ooda-greeterd` (`/run/ooda-greeter/broker.sock`, `OOGREET1`, zero `NetCap`), and `ooda-compositor` / `ooda-waygate` (`$XDG_RUNTIME_DIR/ooda-compositor.sock` `OOVMO1`, `$XDG_RUNTIME_DIR/wayland-ooda`, `/run/ooda-greeter-ui/wayland-greeter`).
+- **`ooda-vncgate` (Ephemeral / Opt-In TLS)**: Opt-in remote desktop gateway in `ooda-compositor` is non-resident and outside the permanent `400xx` block (bind tailnet TLS only when explicitly enabled).
+- **`AF_UNIX`-Default (Opt-In TCP Only)**: `ooda-bridge` (`~/.openooda/run/bridge.sock`, opt-in `:40020`) and `ooda-language` (`~/.openooda/run/ooda-language.sock`, opt-in `:40025`).
+- **Ephemeral Port Reservation**: Linux's default `net.ipv4.ip_local_port_range` (`32768 60999`) overlaps `40010–40049`, so reserve the block via `sysctl -w net.ipv4.ip_local_reserved_ports=40010-40049` (persisted in `/etc/sysctl.d/90-ooda-ports.conf`). Windows' default dynamic port range (`49152–65535`) does not overlap `40010–40049`, so no reservation is needed on Windows.
