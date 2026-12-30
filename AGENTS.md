@@ -26,18 +26,18 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | `cards/privacy.md` | `ooda privacy` | Zero-telemetry, PII/EXIF/SECRET scrubbing `ooda-vault`, LED & clipboard TTL gates |
 | `cards/defense.md` | `ooda defense` | Active defense `ooda-firewall` IDS/canary/honeypot, DMA/DRAM/USB guards |
 
-## The Canonical 5-Organization Ecosystem (70 Repos)
+## The Canonical 5-Organization Ecosystem (78 Repos)
 
 | Organization | Packages | Repos | Members |
 | :--- | :---: | :---: | :--- |
 | **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
-| **Core** `@openOODA-core` | `17` | `18` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-interface`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version` + `.github` |
-| **System** `@openOODA-system` | `27` | `28` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
-| **Apps** `@openOODA-apps` | `15` | `16` | `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
-| **Games** `@openOODA-games` | `1` | `2` | `ooda-corsair` + `.github` (`ooda-engine` moved to `@openOODA-core`) |
+| **Core** `@openOODA-core` | `16` | `17` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version` + `.github` |
+| **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell, OS & Desktop (`15`): `ooda-compositor`, `ooda-dashboard`, `ooda-greeter`, `ooda-linux`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
+| **Apps** `@openOODA-apps` | `18` | `19` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
+| **Games** `@openOODA-games` | `6` | `7` | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` (`ooda-engine` moved to `@openOODA-core`) |
 
-**Fleet Census**: `60` active product packages (`17` core + `27` system + `15` apps + `1` games) + `4` `@openOODA`
-umbrella repos = `64` product+platform repos; plus `5` `.github` org-profile repos = `69` total
+**Fleet Census**: `69` active product packages (`16` core + `29` system + `18` apps + `6` games) + `4` `@openOODA`
+umbrella repos = `73` product+platform repos; plus `5` `.github` org-profile repos = `78` total
 repos across the 5 canonical organizations.
 
 ## Spine (`ooda-bus`) vs. Brainstem (`ooda-bridge`) Architectural Law
@@ -52,8 +52,9 @@ repos across the 5 canonical organizations.
   `vibe`/`grok`, container services `ollama:11434`/`comfyui:8188`/`invokeai:9090,9091`, and
   multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with `IFC 0..3` taint latch and
   `ooda-vault` secret redaction.
-- Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`) must not be wired as
-  new targets; use `ooda-bridge`, `ooda-inference` / `ollama`, and `ooda-realms` respectively.
+- Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`, `ooda-interface`,
+  `ooda-2d`, `ooda-3d`, `ooda-4d`) must not be wired as new targets; use `ooda-bridge`,
+  `ooda-inference` / `ollama`, `ooda-realms`, `ooda-frame`, and `ooda-engine` respectively.
 
 ## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
 
