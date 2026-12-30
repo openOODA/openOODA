@@ -14,7 +14,7 @@
    - **Shell (`5`) & Log (`5`)**: `shell_prompt`, `shell_builtin`, `shell_host_bin`, `shell_nav`, `shell_intent`, `log_trace`, `log_debug`, `log_info`, `log_warn`, `log_error`.
    - **Layer (`4`)**: `layer_root`, `layer_core`, `layer_system`, `layer_apps`.
 
-3. **`ooda-interface` Declarative Scene Tree (1 `.oot` Scene -> 4 Surfaces)**:
+3. **`ooda-frame` Viewport & UI Auditor (`.oot` Definitions + `audit-ui`)**:
    - **Surfaces**: One declarative `.oot` scene tree renders to four backends: `tui` (terminal), `gui` (Wayland desktop), `wui` (wearable), `vui` (vehicle/head-up).
    - **HiDPI & Anti-Aliasing (`ooda-standard v2.27.0`)**: Negotiates `wp_fractional_scale_v1` (Q120) + `wp_viewporter` physical pixel buffers (`UiCanvas` physical `buf_w`/`buf_h` + `scale_120`, `OODA_UI_SCALE` integer fallback), 12-bit linear-light sRGB LUT alpha blending, capsule-SDF/rounded-rect AA strokes, Q8 bilinear image scaling, and TrueType SDF/supersampled glyph rasterization from `~/.openooda/cache/ooda-ui-{sans,mono}.ttf`.
    - **Scene Motif / FX Tokens**: `ooda-theme v1.2.0` resolves theme-paired integer shaders (`aurora`, `synthgrid`, `waves`, `cosmos`, `matrix`, `plasma`, `radar`, `crt`), contrast-guarded background ramps (`ramp_lo`, `ramp_hi`), `fx` (`off|subtle|arcade`), and `motion` (`off|reduced|live`) across CLI/TUI, CSS (`--ooda-motif`/`--ooda-fx`/`--ooda-ramp-{lo,hi}`), and `~/.openooda/generated/ooda-screensaver.oot` (with `OODA_REDUCED_MOTION=1`, `PRIVACY_BLACKOUT=1`, and `NO_COLOR=1` clamps).

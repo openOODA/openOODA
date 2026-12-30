@@ -27,7 +27,7 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
 - **Core Toolchain & Bootstrap (11 non-ORE + 5 ORE):**
   `install`, `ooda`, `ooda-compiler`, `ooda-runtime`, `ooda-standard`,
   `ooda-package`, `ooda-language`, `ooda-verify`, `ooda-sign`, `ooda-bridge`,
-  `ooda-interface`, `ooda-version` *(+ ORE: `ooda-database`, `ooda-inference`,
+  `ooda-version` *(+ ORE: `ooda-database`, `ooda-inference`,
   `ooda-ore`, `ooda-torch`, `ooda-agent`)*.
 - **User Apps (14):**
   `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-frame`,

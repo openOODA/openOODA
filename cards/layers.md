@@ -3,7 +3,7 @@
 1. **Umbrella (`@openOODA` — `7` Repos + `.github` Org Profile)**: Constitutional governance & Quick Cards (`cards/`), `openOODA`, `catalog`, `challenge`, `fixer`, `install`, `judge`, `website`.
 2. **`@openOODA-core` (Toolchain, Runtime, Interface & Signing — `11` Packages)**:
    - Toolchain (`8`): `ooda` (master CLI + build/format/binary), `ooda-compiler` (`.oo` compiler incl. `--target x86_64-openooda`), `ooda-runtime` (`libooda-runtime*.a` via `OODA_RUNTIME_ROOT`), `ooda-standard` (standard library), `ooda-package` (package solver), `ooda-language` (LSP), `ooda-bridge` (MCP broker), `ooda-verify` (8-hat verifier & debugger).
-   - Foundations (`3`): `ooda-interface` (multi-surface scenes), `ooda-sign` (PQC/Ed25519/mTLS/ZK + TPM2/SEV-SNP/DDC/Merkle provenance), `ooda-version` (workspace & release versions).
+   - Foundations (`2`): `ooda-sign` (PQC/Ed25519/mTLS/ZK + TPM2/SEV-SNP/DDC/Merkle provenance), `ooda-version` (workspace & release versions). UI/viewport audit lives in `ooda-frame` (`@openOODA-apps`).
 3. **`@openOODA-system` (Kernel, Boot, Drivers, Daemons, Shell & Desktop — `29` Packages)**:
    - Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot` (UEFI + TPM2/DICE/Caliptra), `ooda-container` (realms + sandbox/caps), `ooda-drivers` (storage/net/io/modem/virt/accel), `ooda-firmware`, `ooda-hardware` (hw/audio/bt/sensors/rgb), `ooda-kernel` (capability microkernel + CXL 3.0).
    - Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data` (data/text/read), `ooda-database`, `ooda-filesystem` (OOVFS + disk/list), `ooda-firewall`, `ooda-health` (ps/top/proc/units), `ooda-inference`.
