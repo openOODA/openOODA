@@ -54,10 +54,10 @@ repos across the 5 canonical organizations.
   Cockpit `:9090`], and multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with
   `IFC 0..3` taint latch and `ooda-vault` secret redaction.
 - **`400xx` OODA 4-Phase Master Port Registry ([`cards/ports.md`](cards/ports.md), `ooda-standard/net/ports_grp/ports.oo`)**:
-  `4001x` **Observe** (`40010` `ooda-dashboard`, `40011` `ooda-health`/`seat0-status`, `40012` `ooda-knowledge`, `40013` reserved `ooda-monitor`/`ooda-audit`);
+  `4001x` **Observe** (`40010` `ooda-dashboard`, `40011` `ooda-health`/`seat0-status`, `40012` `ooda-knowledge`, `40013` reserved `ooda-monitor`/`ooda-audit`, `40014` `ooda-database` [`127.0.0.1` default]);
   `4002x` **Orient** (`40020` `ooda-bridge` optional TCP, `40021` `ooda-connect daemon` [`:443` stealth TLS option], `40022` `ooda-connect mesh`, `40023` `ooda-connect relay`, `40024` `ooda-connect dns`, `40025` `ooda-language` optional TCP);
   `4003x` **Decide** (`40030` `ooda-inference`, `40031` `ooda-inference` mesh worker, `40032` `ooda-torch`, `40033` reserved `ooda-ore`);
-  `4004x` **Act** (`40040` `ooda-portal`, `40041` `ooda-realms`, `40042` `ooda-settings`, `40043` `ooda-ocode`, `40044` `ooda-frame`).
+  `4004x` **Act** (`127.0.0.1`-only default: `40040` `ooda-portal`, `40041` `ooda-realms`, `40042` `ooda-settings`, `40043` `ooda-ocode`, `40044` `ooda-frame`).
   Local-only IPC (`ooda-bus` VMO/`AF_UNIX`, `~/.openooda/run/bridge.sock`, `~/.openooda/run/ooda-language.sock`) never binds ambient TCP.
 - Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`, `ooda-interface`,
   `ooda-2d`, `ooda-3d`, `ooda-4d`) must not be wired as new targets; use `ooda-bridge`,
