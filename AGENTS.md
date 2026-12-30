@@ -11,7 +11,7 @@ the consolidated 5-organization ecosystem census, and a native `.oo` self-verifi
 Mandatory 10 entries: `AGENTS.md` `README.md` `VERSION` `Makefile` `ooda.pkg` `anchor.oo` `cards/` `cli/` `core/` `tests/`
 (= the canonical 8-entry product blueprint **plus** `VERSION` + `cards/`), alongside [`ROADMAP.md`](ROADMAP.md) and [`spec/`](spec/01-lexical.md).
 
-## The 8 Canonical Quick Cards (`cards/`)
+## The 9 Canonical Quick Cards (`cards/`)
 
 Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>`):
 
@@ -25,6 +25,7 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | `cards/security.md` | `ooda security` | Zero-Trust `CapReg64` `0..31` caps, `ooda-realms`, `ooda-bridge`, `ooda-sign`, `ooda-vault` |
 | `cards/privacy.md` | `ooda privacy` | Zero-telemetry, PII/EXIF/SECRET scrubbing `ooda-vault`, LED & clipboard TTL gates |
 | `cards/defense.md` | `ooda defense` | Active defense `ooda-firewall` IDS/canary/honeypot, DMA/DRAM/USB guards |
+| `cards/ports.md` | `ooda ports` | IANA-style `400xx` OODA 4-Phase Master Port Registry & Local-Only IPC Law |
 
 ## The Canonical 5-Organization Ecosystem (78 Repos)
 
@@ -49,9 +50,15 @@ repos across the 5 canonical organizations.
   translator/router sitting on top of the spine (and standalone on non-openOODA Linux), owning
   external/foreign/AI/container/network protocols (`ooda-ore` <-> `ooda-knowledge` Knowledge Carts,
   `ooda-inference`, `ooda-torch`, MCP, warm LSP via `ooda-language`, coding CLIs `devin`/`mcode`/
-  `vibe`/`grok`, container services `ollama:11434`/`comfyui:8188`/`invokeai:9090,9091`, and
-  multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with `IFC 0..3` taint latch and
-  `ooda-vault` secret redaction.
+  `vibe`/`grok`, container services `ollama:11434`/`comfyui:8188`/`invokeai:9091` [avoiding Fedora
+  Cockpit `:9090`], and multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with
+  `IFC 0..3` taint latch and `ooda-vault` secret redaction.
+- **`400xx` OODA 4-Phase Master Port Registry ([`cards/ports.md`](cards/ports.md), `ooda-standard/net/ports_grp/ports.oo`)**:
+  `4001x` **Observe** (`40010` `ooda-dashboard`, `40011` `ooda-health`/`seat0-status`, `40012` `ooda-knowledge`, `40013` reserved `ooda-monitor`/`ooda-audit`);
+  `4002x` **Orient** (`40020` `ooda-bridge` optional TCP, `40021` `ooda-connect daemon` [`:443` stealth TLS option], `40022` `ooda-connect mesh`, `40023` `ooda-connect relay`, `40024` `ooda-connect dns`, `40025` `ooda-language` optional TCP);
+  `4003x` **Decide** (`40030` `ooda-inference`, `40031` `ooda-inference` mesh worker, `40032` `ooda-torch`, `40033` reserved `ooda-ore`);
+  `4004x` **Act** (`40040` `ooda-portal`, `40041` `ooda-realms`, `40042` `ooda-settings`, `40043` `ooda-ocode`, `40044` `ooda-frame`).
+  Local-only IPC (`ooda-bus` VMO/`AF_UNIX`, `~/.openooda/run/bridge.sock`, `~/.openooda/run/ooda-language.sock`) never binds ambient TCP.
 - Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`, `ooda-interface`,
   `ooda-2d`, `ooda-3d`, `ooda-4d`) must not be wired as new targets; use `ooda-bridge`,
   `ooda-inference` / `ollama`, `ooda-realms`, `ooda-frame`, and `ooda-engine` respectively.

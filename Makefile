@@ -46,8 +46,8 @@ check: file-law link-law
 			*) echo "ERR unexpected root entry $$e"; exit 1 ;; \
 		esac; \
 	done; \
-	test "$$(ls cards/*.md | wc -l)" -eq 8; \
-	for c in ooda layers spec rules ui security privacy defense; do \
+	test "$$(ls cards/*.md | wc -l)" -eq 9; \
+	for c in ooda layers spec rules ui security privacy defense ports; do \
 		f="cards/$$c.md"; \
 		test -f "$$f" || { echo "ERR missing $$f"; exit 1; }; \
 		l=$$(wc -l < "$$f"); \
