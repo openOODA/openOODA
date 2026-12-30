@@ -22,7 +22,7 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | `cards/spec.md` | `ooda spec` | `.oo` syntax, types, structs, `match`, and `ooda-standard` builtins |
 | `cards/rules.md` | `ooda rules` | Power-of-2 Shape Ladder `1/2/4/8/16/32/64/128/256` & CLI laws |
 | `cards/ui.md` | `ooda ui` | CLI, TUI, Desktop & Mobile UI + `ooda-theme` 26 presets & 43 tokens |
-| `cards/security.md` | `ooda security` | Zero-Trust `CapReg64` `0..31` caps, `ooda-container`, `ooda-sign`, `ooda-vault` |
+| `cards/security.md` | `ooda security` | Zero-Trust `CapReg64` `0..31` caps, `ooda-realms`, `ooda-bridge`, `ooda-sign`, `ooda-vault` |
 | `cards/privacy.md` | `ooda privacy` | Zero-telemetry, PII/EXIF/SECRET scrubbing `ooda-vault`, LED & clipboard TTL gates |
 | `cards/defense.md` | `ooda defense` | Active defense `ooda-firewall` IDS/canary/honeypot, DMA/DRAM/USB guards |
 
@@ -31,14 +31,29 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | Organization | Packages | Repos | Members |
 | :--- | :---: | :---: | :--- |
 | **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
-| **Core** `@openOODA-core` | `10` | `11` | `ooda`, `ooda-bridge`, `ooda-compiler`, `ooda-language`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-verify`, `ooda-version` + `.github` |
-| **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-container`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`; Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data`, `ooda-database`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-inference`; Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
-| **Apps** `@openOODA-apps` | `15` | `16` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
-| **Games** `@openOODA-games` | `5` | `6` | `ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` |
+| **Core** `@openOODA-core` | `17` | `18` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-interface`, `ooda-knowledge`, `ooda-language`, `ooda-ore`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-standard`, `ooda-torch`, `ooda-verify`, `ooda-version` + `.github` |
+| **System** `@openOODA-system` | `27` | `28` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
+| **Apps** `@openOODA-apps` | `15` | `16` | `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
+| **Games** `@openOODA-games` | `1` | `2` | `ooda-corsair` + `.github` (`ooda-engine` moved to `@openOODA-core`) |
 
-**Fleet Census**: `61` product packages (`11` core + `29` system + `15` apps + `6` games) + `4` `@openOODA`
-umbrella repos = `65` product+platform repos; plus `5` `.github` org-profile repos = `70` total
+**Fleet Census**: `60` active product packages (`17` core + `27` system + `15` apps + `1` games) + `4` `@openOODA`
+umbrella repos = `64` product+platform repos; plus `5` `.github` org-profile repos = `69` total
 repos across the 5 canonical organizations.
+
+## Spine (`ooda-bus`) vs. Brainstem (`ooda-bridge`) Architectural Law
+
+- **Spine (`ooda-bus`, `@openOODA-system`, Tier 3)**: OS-internal, high-trust hardware, kernel, and
+  system-daemon IPC inside one openOODA machine (display, audio, power, thermal, GPU BARs, IOMMU,
+  portal, firewall, health, local OS settings/daemon IPC).
+- **Brainstem / Blood-Brain Barrier (`ooda-bridge`, `@openOODA-core`, Tier 1)**: Portable user-space
+  translator/router sitting on top of the spine (and standalone on non-openOODA Linux), owning
+  external/foreign/AI/container/network protocols (`ooda-ore` <-> `ooda-knowledge` Knowledge Carts,
+  `ooda-inference`, `ooda-torch`, MCP, warm LSP via `ooda-language`, coding CLIs `devin`/`mcode`/
+  `vibe`/`grok`, container services `ollama:11434`/`comfyui:8188`/`invokeai:9090,9091`, and
+  multi-host transport via `ooda-connect`/`--mesh`/SSH/Tailscale) with `IFC 0..3` taint latch and
+  `ooda-vault` secret redaction.
+- Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-container`) must not be wired as
+  new targets; use `ooda-bridge`, `ooda-inference` / `ollama`, and `ooda-realms` respectively.
 
 ## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
 
@@ -93,29 +108,29 @@ full ecosystem tool execution:
 | **Type-check `.oo` file with `ooda-compiler`** | `ooda-compiler check <file>` | `ooda_compiler_check` | `ooda.check` |
 | **Run 8-Hat verification cycle (`quorum_mask=255`)** | `ooda-verify cycle <repo> --json` | `ooda_verify` | `ooda.verify` |
 | **Audit host-OS adapter boundary (zero OS plumbing in apps)** | `ooda-verify portability <repo> --json` | `ooda_verify` | `ooda.verify` |
-| **Run Zero-Trust binary & git falsification** | `ooda-verify falsify <repo>` | `ooda_falsify_audit` | `ooda.falsify` |
-| **Run local/fleet GPU inference (`ooda-inference`)** | `ooda-inference run <prompt>` | `ooda_inference` / `ooda_inference_models` | — |
-| **Apply deterministic source fixer** | `ooda fix <file> --yes` | `ooda_fix` | `ooda.fix` |
+| **Run local/fleet GPU inference (`ooda-inference`)** | `ooda-inference run <prompt>` | `ooda_inference_run` / `ooda_inference_models` / `ooda_ore_reason` | — |
+| **Query Knowledge Carts (`ooda-knowledge`)** | `ooda-knowledge route <dir> <q>` | `ooda_knowledge_query` / `ooda_knowledge_verify` | — |
+| **Apply deterministic source fixer** | `ooda fix <file> --yes` | — | `ooda.fix` |
 
-- **Native Inference (`ooda-inference`), Agent Tools & Dynamic Host Agent Drop-Ins (`ooda-bridge`)**:
-  `ooda-bridge serve` exposes the built-in ecosystem tools (including `get_orientation`,
-  `ooda_inference`, `ooda_inference_models`, `ooda_falsify_audit`, `ooda_code_inspect`,
-  `ooda_memory_query`, and `ooda_govern_audit`) and dynamically loads any
-  `~/.openooda/agents/*.oot` descriptors as `agent_list` and `agent_run` (`ooda-bridge agents`
-  prints the live roster; `OODA_MCP_AGENT_DEPTH=1` prevents recursion). Register `ooda-bridge`
-  in any JSON MCP client config via `ooda-bridge connect <config.json>`.
-- **Full Ecosystem LSP Commands**: `ooda-language` also exposes the entire tool suite via
-  `workspace/executeCommand` (`ooda.package`, `ooda.about`, `ooda.diff`, `ooda.grep`,
-  `ooda.find`, `ooda.jq`, `ooda.ls`, `ooda.tree`, `ooda.cat`, `ooda.sed`, `ooda.fzf`,
-  `ooda.archive`, `ooda.hw`, `ooda.proc`, `ooda.cron`, `ooda.theme`, `ooda.sh`, `ooda.falsify`,
-  `ooda.code`, `ooda.memory`, `ooda.govern`) and seeds all openOODA tools into the canonical
-  LSP symbol index (`workspace/symbol`, `textDocument/completion`, `textDocument/hover`).
-- **Package, OS & Container Lifecycle (`ooda-package`)**: Always use `ooda-package` to install,
+- **Brainstem Gateway (`ooda-bridge`)**:
+  `ooda-bridge serve` (stdio) and `ooda-bridge daemon` (`AF_UNIX`) sit on top of the `ooda-bus`
+  Spine and expose the built-in tools (`get_orientation`, `ooda_card`, `ooda_verify`,
+  `ooda_package_list`, `ooda_compiler_check`, `ooda_language_{symbols,def,refs,search_std,shape,outline}`,
+  `ooda_knowledge_{verify,query}`, `ooda_ore_{status,reason}`, `ooda_inference_{models,run,route}`,
+  `ooda_torch_probe`, `list_agents`, `run_{mcode,vibe,devin,grok}`,
+  `bridge_{services,health,connect}`, `container_{ollama,comfyui,invokeai}`), loading
+  `~/.openooda/agents/*.oot` drop-ins with `IFC 0..3` taint latch and `ooda-vault` secret redaction.
+  Register `ooda-bridge` in any JSON MCP client config via `ooda-bridge connect <config.json>`.
+- **Core LSP Commands (`ooda-language`)**: `ooda-language` exposes `.oo` language/toolchain
+  commands via `workspace/executeCommand` (`ooda.check`, `ooda.fix`, `ooda.def`, `ooda.refs`,
+  `ooda.search_std`, `ooda.shape`, `ooda.outline`, `ooda.verify`, `ooda.about`) plus persistent
+  `ooda-language serve --unix <sock_path>` holding the warm `ooda-standard` symbol index and `ast_cache`.
+- **Package, OS & Realm Lifecycle (`ooda-package`)**: Always use `ooda-package` to install,
   update, or remove openOODA and its parts (never manual `cp`): `ooda-package install openOODA -y`,
   bare groups `ooda-package install @core` / `ooda-package install @system` / `ooda-package remove @apps`
   (`@core`/`@system`/`@apps`/`@games`/`@workstation`/`@all`), fast SHA-256-diff `ooda-package update`,
   `ooda-package install ooda-os -y` (`ooda-flasher` + `~/.openooda/images/ooda-os-x86_64.iso`), and
-  `ooda-package install ooda-container -y` (`ooda-container` + `~/.openooda/containers/ooda-buildbox/`).
+  `ooda-package install ooda-realms -y` (`ooda-realms` + `~/.openooda/containers/ooda-buildbox/`).
 - **Host-OS Adapter Boundary & Tier-1 Hosted Linux Dogfoodability (`host_os=hosted-linux-tier1`)**: Never let
   Linux-specific plumbing (`/dev/ptmx`, `/etc/*`, `ioctl`/`termios`, `/proc/*`/`/sys/*`, GNU/desktop CLI tools) leak
   into app business logic (`layer=apps` or `host_os=hosted-linux-tier1`). Keep all host-OS adapters isolated in

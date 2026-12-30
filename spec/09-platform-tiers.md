@@ -26,9 +26,9 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
 ### Tier 1 (`targets=openooda,linux,windows` — 46 Repos)
 - **Core Toolchain & Bootstrap (11 non-ORE + 5 ORE):**
   `install`, `ooda`, `ooda-compiler`, `ooda-runtime`, `ooda-standard`,
-  `ooda-package`, `ooda-language`, `ooda-verify`, `ooda-sign`, `ooda-bridge`,
-  `ooda-version` *(+ ORE: `ooda-database`, `ooda-inference`,
-  `ooda-ore`, `ooda-torch`, `ooda-agent`)*.
+  `ooda-package`, `ooda-language`, `ooda-verify`, `ooda-sign`, `ooda-bridge` *(Brainstem)*,
+  `ooda-version` *(+ ORE & Engine: `ooda-database`, `ooda-engine`, `ooda-inference`,
+  `ooda-knowledge`, `ooda-ore`, `ooda-torch`)*.
 - **User Apps (14):**
   `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-frame`,
   `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`,
@@ -46,7 +46,7 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
 
 ### Tier 3 (`targets=openooda`, `tier=os-internal` — 10 Repos)
 `ooda-boot`, `ooda-kernel`, `ooda-drivers`, `ooda-firmware`, `ooda-start`,
-`ooda-bus`, `ooda-compositor`, `ooda-panel`, `ooda-authority`, `ooda-settings`.
+`ooda-bus` *(OS-internal Spine)*, `ooda-compositor`, `ooda-panel`, `ooda-authority`, `ooda-settings`.
 
 ### Meta / Docs / Registry (3 Repos)
 `openOODA`, `catalog`, `website`.

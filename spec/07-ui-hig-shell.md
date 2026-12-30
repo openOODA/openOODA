@@ -131,7 +131,7 @@ A Star Trek **LCARS** look is supported purely as an **opt-in `lcars` preset in 
 1. **App Consolidation Boundary:**
    - **5 Core Native Apps:** `ooda-frame`, `ooda-software`, `ooda-terminal`, `ooda-files`, `ooda-camera` (plus `ooda-dashboard` in `openOODA-system/` as the `localhost:9090` Cockpit service).
    - **Frame Pins (`.oot`):** Tier 1 (`calculator`, `clock`, `calendar`, `screenshot`) and Tier 2 (`photos`, `media` over `mcode` codecs, `passwords` over `ooda-vault`, `flasher`, `remote`, lightweight `notepad`).
-   - **Third-Party / Compatibility:** `ooda-realms` (`ooda-container`) for AppImage/`apppak`/containers/Flatpak isolation, and **Flathub Bazaar** for browsers/PWAs, LibreOffice/OnlyOffice, chat, IDEs, Steam, and heavy creative suites.
+   - **Third-Party / Compatibility:** `ooda-realms` for AppImage/`apppak`/containers/Flatpak isolation, and **Flathub Bazaar** for browsers/PWAs, LibreOffice/OnlyOffice, chat, IDEs, Steam, and heavy creative suites.
 2. **Mandatory Visual Gate (before retiring any app into a Frame Pin):** Every updated widget/frame must be rendered and visually inspected across **4 viewport sizes** (`320×480` micro-tile, `640×400` half-tile, `960×540` standard, `1920×1080` wide) in both **dark** and **light** `ooda-theme` presets with zero text overlap, zero clip overflow, and verified `...` / word-wrap behavior.
 
 ---
@@ -163,6 +163,6 @@ Every UI-touching repository integrates through **one unbroken pipeline** (`ooda
    - Every host (desktop, headless server/CI, or Windows) receives the same clean core bundle:
      - **Toolchain:** `ooda`, `ooda-compiler`, `ooda-runtime` (full archive pack: `core`, `pqc`, `openooda`, `win64`, `nostd`), `ooda-standard`, `ooda-package`, `ooda-verify`, `ooda-language`.
      - **UI, Themes & Apps:** `ooda-theme`, `ooda-frame` (GUI+TUI + starter `.oot` pins), `ooda-software`.
-     - **Graphics & Game Engines:** `ooda-2d`, `ooda-3d` (ready out of the box for building 2D/3D apps & games).
+     - **Graphics & Game Engines:** `ooda-engine` (`@openOODA-core`, folded 2D/3D/4D/voxel simulation) ready out of the box for building 2D/3D apps & games.
      - **Networking & Mesh:** `ooda-connect` (forward-secret OOH2 ssh/scp/sftp/services + OOM2 mesh/quorum/DNS/relay, OOCAP1-gated).
-   - **Optional Add-On Profiles:** `--desktop` (`ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-settings`, `ooda-vault`), `--ai` (`ooda-inference`), `--os` (`ooda-os.iso` + `ooda-flasher`), and `--pkg ooda-bridge`.
+   - **Optional Add-On Profiles:** `--desktop` (`ooda-terminal`, `ooda-files`, `ooda-camera`, `ooda-settings`, `ooda-vault`), `--ai` (`ooda-inference`), `--os` (`ooda-os.iso` + `ooda-flasher`), and `--pkg ooda-bridge` (**Brainstem** gateway atop `ooda-bus` **Spine**).

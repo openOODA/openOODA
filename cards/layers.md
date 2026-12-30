@@ -1,15 +1,16 @@
 # layers.md — The 5-Organization Architecture Map (`ooda layers`)
 
-1. **Umbrella (`@openOODA` — `7` Repos + `.github` Org Profile)**: Constitutional governance & Quick Cards (`cards/`), `openOODA`, `catalog`, `challenge`, `fixer`, `install`, `judge`, `website`.
-2. **`@openOODA-core` (Toolchain, Runtime, Interface & Signing — `11` Packages)**:
-   - Toolchain (`8`): `ooda` (master CLI + build/format/binary), `ooda-compiler` (`.oo` compiler incl. `--target x86_64-openooda`), `ooda-runtime` (`libooda-runtime*.a` via `OODA_RUNTIME_ROOT`), `ooda-standard` (standard library), `ooda-package` (package solver), `ooda-language` (LSP), `ooda-bridge` (MCP broker), `ooda-verify` (8-hat verifier & debugger).
-   - Foundations (`2`): `ooda-sign` (PQC/Ed25519/mTLS/ZK + TPM2/SEV-SNP/DDC/Merkle provenance), `ooda-version` (workspace & release versions). UI/viewport audit lives in `ooda-frame` (`@openOODA-apps`).
-3. **`@openOODA-system` (Kernel, Boot, Drivers, Daemons, Shell & Desktop — `29` Packages)**:
-   - Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot` (UEFI + TPM2/DICE/Caliptra), `ooda-container` (realms + sandbox/caps), `ooda-drivers` (storage/net/io/modem/virt/accel), `ooda-firmware`, `ooda-hardware` (hw/audio/bt/sensors/rgb), `ooda-kernel` (capability microkernel + CXL 3.0).
-   - Daemons & Security (`9`): `ooda-authority`, `ooda-bus`, `ooda-connect`, `ooda-data` (data/text/read), `ooda-database`, `ooda-filesystem` (OOVFS + disk/list), `ooda-firewall`, `ooda-health` (ps/top/proc/units), `ooda-inference`.
-   - Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-os`, `ooda-shell` (shell/date/tty/mux), `ooda-start` (init/logs/cron/power), `ooda-theme`, `ooda-vault`, `ooda-web`.
+1. **Umbrella (`@openOODA` — `4` Repos + `.github` Org Profile)**: Constitutional governance & Quick Cards (`cards/`), `openOODA`, `catalog`, `install`, `website`.
+2. **`@openOODA-core` (Toolchain, Runtime, AI, Engine & Signing — `17` Packages)**:
+   - Toolchain & Brainstem (`8`): `ooda`, `ooda-compiler`, `ooda-runtime` (`libooda-runtime*.a`), `ooda-standard`, `ooda-package`, `ooda-language` (LSP), `ooda-bridge` (**Brainstem / Blood-Brain Barrier**: MCP, AI, containers `ollama:11434`/`comfyui:8188`/`invokeai:9090,9091`, mesh/SSH, `IFC 0..3`), `ooda-verify` (8-hat verifier).
+   - Foundations, Engine & AI (`9`): `ooda-database`, `ooda-engine`, `ooda-inference`, `ooda-interface`, `ooda-knowledge`, `ooda-ore`, `ooda-sign`, `ooda-torch`, `ooda-version`.
+3. **`@openOODA-system` (Kernel, Boot, Drivers, Spine, Daemons, Shell & Desktop — `27` Packages)**:
+   - Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms` (replaces `ooda-container`).
+   - Daemons & Spine (`7`): `ooda-authority`, `ooda-bus` (**OS-internal Spine**: display/audio/power/thermal/hardware IPC), `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`.
+   - Network, Shell & Desktop (`13`): `ooda-compositor`, `ooda-dashboard`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web`.
 4. **`@openOODA-apps` (Flagship Native Applications — `15` Packages)**:
-   - `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-notepad`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
-5. **`@openOODA-games` (Native Games — `5` Packages)**:
-   - `ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`.
-6. **Fleet Census**: `61` product packages (`11` core + `29` system + `15` apps + `6` games) + `7` `@openOODA` umbrella repos = `68` product+platform repos; plus `5` `.github` org-profile repos = `73` total repos across the 5 canonical organizations.
+   - `ooda-calendar`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
+5. **`@openOODA-games` (Native Games — `1` Active Package)**:
+   - `ooda-corsair` (`ooda-engine` lives in `@openOODA-core`).
+6. **Boundary Law**: `ooda-bus` (**Spine**) stays strictly inside one openOODA machine; `ooda-bridge` (**Brainstem**) sits atop it (and standalone on Linux) translating all external/AI/container/network protocols under `IFC 0..3` and `ooda-vault` redaction.
+7. **Fleet Census**: `60` active product packages (`17` core + `27` system + `15` apps + `1` games) + `4` `@openOODA` umbrella repos = `64` product+platform repos; plus `5` `.github` org-profile repos = `69` total repos across the 5 canonical organizations.
