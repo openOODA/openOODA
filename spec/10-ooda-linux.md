@@ -6,7 +6,8 @@ Repo: `openOODA-system/ooda-linux`
 ## 1. Identity & Goals
 - **OS Identity**: `openOODA Linux` (`ID=ooda-linux`, `VARIANT="OODA DE"`).
 - **Immutable Atomic LFS-from-Source**: Pure-`.oo` build orchestration producing a KSPP-hardened mainline Linux `7.x` kernel, all-in `systemd`, `dbus-broker`, `iwd`, `bluez`, `PipeWire` + `WirePlumber`, and an immutable `/usr` EROFS (`-zzstd,9 -C 65536 -Ededupe`) + `dm-verity` image.
-- **Desktop & Apps**: Pure-`.oo` `ooda-compositor`, `ooda-gateway-wayland`, `ooda-de-shell`, `ooda-greeter`, `ooda-portal`, `ooda-ocode`, all **71/71** openOODA catalog packages pre-seeded in `/var/lib/openooda`, and offline **Bazaar (`io.github.kolunmi.Bazaar`)** via Flathub. Zero GNOME, zero other Linux desktop apps.
+- **Desktop & Apps**: Pure-`.oo` `ooda-compositor`, `ooda-waygate`, `ooda-stage`, `ooda-greeter`, `ooda-portal`, `ooda-ocode`, all **69/69** openOODA catalog packages pre-seeded in `/var/lib/openooda`, and offline **Bazaar (`io.github.kolunmi.Bazaar`)** via Flathub. Zero GNOME, zero other Linux desktop apps.
+- **Port & Network Posture ([`cards/ports.md`](../cards/ports.md))**: Reserves the canonical OODA 4-Phase **`40010–40049`** block via `/etc/sysctl.d/90-ooda-ports.conf` (`net.ipv4.ip_local_reserved_ports = 40010-40049`), seeds `/etc/services` (`etc/ooda/services.ooda`), and enforces zero-trust packet filtering via `/etc/nftables/ooda-ports.nft` (`lo`: `40010–40049`; `tailscale0`/`100.64.0.0/10`: Observe/Orient/Decide `4001x`–`4003x` only; Act `40040–40044` strictly `127.0.0.1` loopback-only and dropped on tailnet/untrusted interfaces; `ooda-linux ports`).
 - **Optional Extensions (`systemd-sysext`)**:
   - `ooda-dev.sysext` (~45 MiB zstd): `clang`, `lld`, LLVM binutils, `compiler-rt`, `git`, `make` (dynamically linked against Stage 1 `libLLVM.so`).
   - `ooda-tailscale.sysext` (~9–14 MiB zstd): `tailscale` + `tailscaled` (`CGO_ENABLED=0`, `TS_DEBUG_FIREWALL_MODE=nftables`).
