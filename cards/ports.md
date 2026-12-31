@@ -9,7 +9,7 @@ Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phas
 | :---: | :---: | :--- | :--- | :--- |
 | **`40010`** | TCP | `ooda-dashboard` | `openOODA-system/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
 | **`40011`** | TCP | `ooda-health` | `openOODA-system/ooda-health` | Single listener serving node health & `seat0-status` route |
-| **`40012`** | TCP | `ooda-cartridge` | `openOODA-core/ooda-cartridge` | Verified `OOCART2` / `OOSIM512` retrieval service |
+| **`40012`** | TCP | `ooda-facts` | `openOODA-core/ooda-facts` | Verified `OOCART2` / `OOSIM512` facts retrieval service |
 | **`40013`** | TCP | *reserved* (`ooda-monitor` / `ooda-audit`) | `@openOODA-system` | Reserved Observe-phase audit collector |
 | **`40014`** | TCP | `ooda-database` | `openOODA-core/ooda-database` | `127.0.0.1` default; opt-in tailnet for SQL/KV replication |
 
