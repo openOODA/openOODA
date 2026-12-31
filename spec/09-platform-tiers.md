@@ -1,8 +1,9 @@
 # 09 — Platform Support Tiers (`openooda`, `linux`, `windows`)
 
-Canonical 3-tier platform support matrix across all 67 repositories in the
-five openOODA GitHub organizations (`openOODA`, `openOODA-core`,
-`openOODA-system`, `openOODA-apps`, `openOODA-games`).
+Canonical 3-tier platform support matrix for the product repositories in
+private `@openOODA-private`, plus the public `@openOODA` repos (`openOODA`,
+`catalog`, `install`, `website`). `@core`, `@system`, `@apps`, and `@games`
+are package groups, not git organizations.
 
 Enforced via per-package `ooda.pkg` (`targets=`), `Makefile` `targets-law`,
 and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
@@ -34,7 +35,7 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
   `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`,
   `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal`.
 - **Engines & Games (5):**
-  `ooda-corsair` (`ooda-simulation` moved to `@openOODA-core`; `ooda-2d`/`3d`/`4d` folded into `ooda-simulation`).
+  `ooda-corsair` (`ooda-simulation` is in `@core`; `ooda-2d`/`3d`/`4d` folded into `ooda-simulation`).
 - **Cross-Platform Security, Mesh & Utility (10):**
   `ooda-archive`, `ooda-connect`, `ooda-dashboard`, `ooda-os` *(host ISO
   builder/verifier/smoke-gate)*, `ooda-screensaver`, `ooda-shell`,

@@ -2,14 +2,17 @@
 
 Canonical governance root of the openOODA capability-secured computing stack (zero ambient
 authority, single-cycle 64-bit `CapReg64` hardware/software capabilities). This repository is
-the constitution: it holds the 8 canonical Quick Cards (`cards/`), the docs semver (`VERSION`),
-the consolidated 5-organization ecosystem census, and a native `.oo` self-verification surface
-(`bin/openooda`) that proves every card and invariant without stubs.
+the constitution: it holds the 9 canonical Quick Cards (`cards/`), the docs semver (`VERSION`),
+and the 2-organization census. Product source lives in `openOODA-private`. Tailscale Forgejo
+(`git.donkey-augmented.ts.net`, SSH port 2222) is the primary git server. GitHub is a one-way
+Tuesday mirror.
 
-## Constitutional Root (10 Mandatory Entries + `ROADMAP.md` & `spec/`)
+## Constitutional Root
 
-Mandatory 10 entries: `AGENTS.md` `README.md` `VERSION` `Makefile` `ooda.pkg` `anchor.oo` `cards/` `cli/` `core/` `tests/`
-(= the canonical 8-entry product blueprint **plus** `VERSION` + `cards/`), alongside [`ROADMAP.md`](ROADMAP.md) and [`spec/`](spec/01-lexical.md).
+This docs repository holds `AGENTS.md`, `README.md`, `VERSION`, `Makefile`, `LICENSE`, `LEGACY.md`,
+[`ROADMAP.md`](ROADMAP.md), `SECURITY.md`, `THREAT_MODEL.md`, `TRADEMARKS.md`, `cards/`, and
+[`spec/`](spec/01-lexical.md). It does not build a binary. Product repos keep the 8-entry blueprint
+(`AGENTS.md`, `README.md`, `Makefile`, `ooda.pkg`, `anchor.oo`, `cli/`, `core/`, `tests/`).
 
 ## The 9 Canonical Quick Cards (`cards/`)
 
@@ -18,7 +21,7 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | Card | Verb | Scope |
 | :--- | :--- | :--- |
 | `cards/ooda.md` | `ooda ooda` | How to rapidly build, test, and adapt openOODA software |
-| `cards/layers.md` | `ooda layers` | The 5-Organization Architecture Map across Desktop, Server & Mobile |
+| `cards/layers.md` | `ooda layers` | 2 git organizations, 4 package groups, and the port map |
 | `cards/spec.md` | `ooda spec` | `.oo` syntax, types, structs, `match`, and `ooda-standard` builtins |
 | `cards/rules.md` | `ooda rules` | Power-of-2 Shape Ladder `1/2/4/8/16/32/64/128/256` & CLI laws |
 | `cards/ui.md` | `ooda ui` | CLI, TUI, Desktop & Mobile UI + `ooda-theme` 26 presets & 43 tokens |
@@ -27,26 +30,32 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | `cards/defense.md` | `ooda defense` | Active defense `ooda-firewall` IDS/canary/honeypot, DMA/DRAM/USB guards |
 | `cards/ports.md` | `ooda ports` | IANA-style `400xx` OODA 4-Phase Master Port Registry & Local-Only IPC Law |
 
-## The Canonical 5-Organization Ecosystem (78 Repos)
+## The 2-Organization Ecosystem
 
-| Organization | Packages | Repos | Members |
-| :--- | :---: | :---: | :--- |
-| **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
-| **Core** `@openOODA-core` | `16` | `17` | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-facts`, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-forge`, `ooda-language`, `ooda-loop`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-simulation`, `ooda-standard`, `ooda-verify`, `ooda-version` + `.github` |
-| **System** `@openOODA-system` | `29` | `30` | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell, OS & Desktop (`15`): `ooda-compositor`, `ooda-dashboard`, `ooda-greeter`, `ooda-linux`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` + `.github` |
-| **Apps** `@openOODA-apps` | `18` | `19` | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` + `.github` |
-| **Games** `@openOODA-games` | `6` | `7` | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` + `.github` (`ooda-simulation` moved to `@openOODA-core`) |
+Git organizations in use are `@openOODA` (public) and `@openOODA-private` (private).
+`@core`, `@system`, `@apps`, and `@games` are package groups inside `openOODA-private`.
+They are not git organizations. `openOODA-core`, `openOODA-system`, `openOODA-apps`, and
+`openOODA-games` are retired and each contain only a `.github` profile.
 
-**Fleet Census**: `69` active product packages (`16` core + `29` system + `18` apps + `6` games) + `4` `@openOODA`
-umbrella repos = `73` product+platform repos; plus `5` `.github` org-profile repos = `78` total
-repos across the 5 canonical organizations.
+| Home | Count | Members |
+| :--- | :---: | :--- |
+| **Public** `@openOODA` | `5` repos | `openOODA`, `catalog`, `install`, `website`, `.github` |
+| **`@core`** | `16` packages | `ooda`, `ooda-bridge` *(Brainstem)*, `ooda-facts`, `ooda-compiler`, `ooda-database`, `ooda-engine`, `ooda-forge`, `ooda-language`, `ooda-loop`, `ooda-package`, `ooda-runtime`, `ooda-sign`, `ooda-simulation`, `ooda-standard`, `ooda-verify`, `ooda-version` |
+| **`@system`** | `29` packages | Kernel & Hardware (`7`): `ooda-archive`, `ooda-boot`, `ooda-drivers`, `ooda-firmware`, `ooda-hardware`, `ooda-kernel`, `ooda-realms`; Daemons & Security (`7`): `ooda-authority`, `ooda-bus` *(Spine)*, `ooda-connect`, `ooda-filesystem`, `ooda-firewall`, `ooda-health`, `ooda-tools`; Network, Shell, OS & Desktop (`15`): `ooda-compositor`, `ooda-dashboard`, `ooda-greeter`, `ooda-linux`, `ooda-network`, `ooda-os`, `ooda-panel`, `ooda-portal`, `ooda-screensaver`, `ooda-settings`, `ooda-shell`, `ooda-start`, `ooda-theme`, `ooda-vault`, `ooda-web` |
+| **`@apps`** | `18` packages | `ooda-calculator`, `ooda-calendar`, `ooda-camera`, `ooda-chat`, `ooda-clock`, `ooda-files`, `ooda-flasher`, `ooda-flathub`, `ooda-frame`, `ooda-notepad`, `ooda-ocode`, `ooda-passwords`, `ooda-photos`, `ooda-remote`, `ooda-screenshot`, `ooda-software`, `ooda-studio`, `ooda-terminal` |
+| **`@games`** | `6` packages | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` (`ooda-simulation` stays in `@core`) |
+
+**Fleet Census**: `69` active product packages (`16` core + `29` system + `18` apps + `6` games),
+all in `openOODA-private`, including `ooda-ocode` and not `ooda-code`. Plus `4` retired product
+repos still present (`ooda-2d`, `ooda-3d`, `ooda-4d`, `ooda-interface`) and `1` private `.github`
+= `74` private repos. Plus `5` public repos = `79` repos in the two live organizations.
 
 ## Spine (`ooda-bus`) vs. Brainstem (`ooda-bridge`) Architectural Law
 
-- **Spine (`ooda-bus`, `@openOODA-system`, Tier 3)**: OS-internal, high-trust hardware, kernel, and
+- **Spine (`ooda-bus`, package group `@system`, Tier 3)**: OS-internal, high-trust hardware, kernel, and
   system-daemon IPC inside one openOODA machine (display, audio, power, thermal, GPU BARs, IOMMU,
   portal, firewall, health, local OS settings/daemon IPC).
-- **Brainstem / Blood-Brain Barrier (`ooda-bridge`, `@openOODA-core`, Tier 1)**: Portable user-space
+- **Brainstem / Blood-Brain Barrier (`ooda-bridge`, package group `@core`, Tier 1)**: Portable user-space
   translator/router sitting on top of the spine (and standalone on non-openOODA Linux), owning
   external/foreign/AI/container/network protocols (`ooda-loop` <-> `ooda-facts` Knowledge Carts,
   `ooda-engine`, `ooda-forge`, MCP, warm LSP via `ooda-language`, coding CLIs `devin`/`mcode`/
@@ -60,8 +69,9 @@ repos across the 5 canonical organizations.
   `4004x` **Act** (`127.0.0.1`-only default: `40040` `ooda-portal`, `40041` `ooda-realms`, `40042` `ooda-settings`, `40043` `ooda-ocode`, `40044` `ooda-frame`).
   Local-only IPC (`ooda-bus` VMO/`AF_UNIX`, `~/.openooda/run/bridge.sock`, `~/.openooda/run/ooda-language.sock`) never binds ambient TCP.
 - Retired names (`ooda-mcp-bridge`, `ooda-llama`, `oollama`, `ooda-inference`, `ooda-knowledge`,
-  `ooda-cartridge`, `ooda-ore`, `ooda-torch`, `ooda-container`, `ooda-interface`, `ooda-2d`, `ooda-3d`, `ooda-4d`)
+  `ooda-cartridge`, `ooda-ore`, `ooda-torch`, `ooda-container`, `ooda-interface`, `ooda-2d`, `ooda-3d`, `ooda-4d`, `ooda-code`)
   must not be wired as new targets; use `ooda-bridge`, `ooda-engine` / `ollama`, `ooda-facts`,
+  `ooda-ocode`,
   `ooda-loop`, `ooda-forge`, `ooda-realms`, `ooda-frame`, and `ooda-simulation` respectively.
 
 ## Power-of-2 Shape Ladder (`1/2/4/8/16/32/64/128/256`)
@@ -75,17 +85,16 @@ repos across the 5 canonical organizations.
 
 ## CLI Laws & Self-Verification Surface
 
-- `bin/openooda` verbs: `check`/`audit`/`status`/`verify` (card + ladder + census + law verdicts),
-  `cards`, `about`, `theme <name>`, `--self-test`, `--help`, `--version`, additive `--json`.
+- The retired `bin/openooda` verbs were `check`/`audit`/`status`/`verify`, `cards`, `about`,
+  `theme <name>`, `--self-test`, `--help`, `--version`, and additive `--json`.
 - Subcommand dispatch only (`<binary> <subcommand>`); `--persona`, `--mode`, `--personas` flags are
   forbidden and every unknown argument or `..` traversal operand refuses with exit `2`.
 - Every canonical binary implements `<binary> about`, connects output to `ooda-theme`, supports
   `NO_COLOR` + `--json`, and refuses unknown flags (`--unknown-flag-zzz`) with exit `2`.
-- `core/card_check.oo` proves: all 8 cards exist with markdown titles and real content, `rules.md`
-  documents all nine ladder rungs, `VERSION` parses as semver digits, and `layers.md` carries the
-  exact census (`69`/`76`/`81`, `11`/`29`/`19`/`10` packages, all 5 organizations, `ooda-verify`).
-- `core/card_law.oo` proves: the constitutional mandatory root exists with only allowlisted companions, `AGENTS.md` opens with the
-  canonical constitutional title, and `README.md` links all eight cards.
+- The `openooda` self-check binary and `core/card_check.oo` are retired. This repo is docs only.
+  `layers.md` carries the live census: `69` product packages (`16`/`29`/`18`/`6`), `ooda-ocode`,
+  no `ooda-code`, two git organizations (`openOODA`, `openOODA-private`).
+- `README.md` links all nine cards. `AGENTS.md` opens with the canonical constitutional title.
 
 ## Syntax, Mandatory `ooda-standard` Reuse & Workflow
 

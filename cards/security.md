@@ -9,8 +9,8 @@
    - Upper 32 bits = `16-bit OODA Epoch` + `8-bit Rights Mask` + `8-bit Scope Badge`.
    - Functions receive borrowed capability tokens (`&FsReadCap`) from `main` and attenuate child masks before delegation.
 
-2. **Canonical Security Hosts (`@openOODA-core` & `@openOODA-system`)**:
+2. **Canonical Security Hosts (`@core` & `@system`)**:
    - **`ooda-realms`**: Capability + Landlock + seccomp-BPF + cgroupv2 realm & sandbox containment (`run`, `landlock`, `seccomp`, `cgroup`, `limits`, `cap`, `policy`; replaces `ooda-container`).
-   - **`ooda-bridge`** (`@openOODA-core`, **Brainstem / Blood-Brain Barrier**): Enforces `IFC 0..3` taint latch and `ooda-vault` secret redaction across external AI, MCP, container, and mesh/SSH boundaries atop the `ooda-bus` Spine.
-   - **`ooda-sign`** (`@openOODA-core`): Post-quantum (`ML-KEM-1024`, `ML-DSA-87`, `SLH-DSA-256`, `LMS` SP 800-208, non-lattice hybrid KEMs), Ed25519, X.509/mTLS, ZK proofs, hardware TPM2/SEV-SNP provenance, Stage0 256-byte `hex0` seed (`elf_init_array_cnt == 0`), Diverse Double-Compilation (`oo_ddc_seal_gated`), IMA, CBOM/SBOM, and Merkle audit logs (`sign`, `verify`, `keygen`, `token`, `ssl`, `pqc`, `zk`, `provenance`, `attest`, `seed`, `ddc`).
+   - **`ooda-bridge`** (`@core`, **Brainstem / Blood-Brain Barrier**): Enforces `IFC 0..3` taint latch and `ooda-vault` secret redaction across external AI, MCP, container, and mesh/SSH boundaries atop the `ooda-bus` Spine.
+   - **`ooda-sign`** (`@core`): Post-quantum (`ML-KEM-1024`, `ML-DSA-87`, `SLH-DSA-256`, `LMS` SP 800-208, non-lattice hybrid KEMs), Ed25519, X.509/mTLS, ZK proofs, hardware TPM2/SEV-SNP provenance, Stage0 256-byte `hex0` seed (`elf_init_array_cnt == 0`), Diverse Double-Compilation (`oo_ddc_seal_gated`), IMA, CBOM/SBOM, and Merkle audit logs (`sign`, `verify`, `keygen`, `token`, `ssl`, `pqc`, `zk`, `provenance`, `attest`, `seed`, `ddc`).
    - **`ooda-vault`**: Hardware-sealed secret store (`TpmCap`), FIDO2, Shamir secret sharing, and verified zeroization (`shred`).

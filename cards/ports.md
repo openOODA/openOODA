@@ -7,41 +7,41 @@ Every unprivileged network listener binds in the **`40010–40049`** OODA 4-Phas
 
 | Port | Proto | Service | Repo | Transport / Posture |
 | :---: | :---: | :--- | :--- | :--- |
-| **`40010`** | TCP | `ooda-dashboard` | `openOODA-system/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
-| **`40011`** | TCP | `ooda-health` | `openOODA-system/ooda-health` | Single listener serving node health & `seat0-status` route |
-| **`40012`** | TCP | `ooda-facts` | `openOODA-core/ooda-facts` | Verified `OOCART2` / `OOSIM512` facts retrieval service |
-| **`40013`** | TCP | *reserved* (`ooda-monitor` / `ooda-audit`) | `@openOODA-system` | Reserved Observe-phase audit collector |
-| **`40014`** | TCP | `ooda-database` | `openOODA-core/ooda-database` | `127.0.0.1` default; opt-in tailnet for SQL/KV replication |
+| **`40010`** | TCP | `ooda-dashboard` | `openOODA-private/ooda-dashboard` | Read-only HTTP `/console` & `/api/dashboard/bridge` |
+| **`40011`** | TCP | `ooda-health` | `openOODA-private/ooda-health` | Single listener serving node health & `seat0-status` route |
+| **`40012`** | TCP | `ooda-facts` | `openOODA-private/ooda-facts` | Verified `OOCART2` / `OOSIM512` facts retrieval service |
+| **`40013`** | TCP | *reserved* (`ooda-monitor` / `ooda-audit`) | `openOODA-private` | Reserved Observe-phase audit collector |
+| **`40014`** | TCP | `ooda-database` | `openOODA-private/ooda-database` | `127.0.0.1` default; opt-in tailnet for SQL/KV replication |
 
 ## 2. `4002x` — Phase 2: Orient (Brainstem, Mesh, Connectors & Warm LSP)
 
 | Port | Proto | Service | Repo | Transport / Posture |
 | :---: | :---: | :--- | :--- | :--- |
-| **`40020`** | TCP | `ooda-bridge` *(opt-in TCP)* | `openOODA-core/ooda-bridge` | Default stays local `AF_UNIX` `~/.openooda/run/bridge.sock` |
-| **`40021`** | TCP | `ooda-connect daemon` | `openOODA-system/ooda-connect` | OOH2 unprivileged peer daemon (`:443` stealth TLS is opt-in outside `ooda_port_validate`'s `400xx` block) |
-| **`40022`** | TCP/UDP | `ooda-connect mesh` | `openOODA-system/ooda-connect` | OOM2 overlay mesh gossip & peer discovery |
-| **`40023`** | TCP/UDP | `ooda-connect relay` | `openOODA-system/ooda-connect` | Authenticated NAT/DERP-free OOH2 relay |
-| **`40024`** | UDP/TCP | `ooda-connect dns` | `openOODA-system/ooda-connect` | Split-horizon upstream for `systemd-resolved` (`127.0.0.53:53`); never fights `:53` |
-| **`40025`** | TCP | `ooda-language` *(opt-in TCP)* | `openOODA-core/ooda-language` | Default stays local `AF_UNIX` `~/.openooda/run/ooda-language.sock` |
+| **`40020`** | TCP | `ooda-bridge` *(opt-in TCP)* | `openOODA-private/ooda-bridge` | Default stays local `AF_UNIX` `~/.openooda/run/bridge.sock` |
+| **`40021`** | TCP | `ooda-connect daemon` | `openOODA-private/ooda-connect` | OOH2 unprivileged peer daemon (`:443` stealth TLS is opt-in outside `ooda_port_validate`'s `400xx` block) |
+| **`40022`** | TCP/UDP | `ooda-connect mesh` | `openOODA-private/ooda-connect` | OOM2 overlay mesh gossip & peer discovery |
+| **`40023`** | TCP/UDP | `ooda-connect relay` | `openOODA-private/ooda-connect` | Authenticated NAT/DERP-free OOH2 relay |
+| **`40024`** | UDP/TCP | `ooda-connect dns` | `openOODA-private/ooda-connect` | Split-horizon upstream for `systemd-resolved` (`127.0.0.53:53`); never fights `:53` |
+| **`40025`** | TCP | `ooda-language` *(opt-in TCP)* | `openOODA-private/ooda-language` | Default stays local `AF_UNIX` `~/.openooda/run/ooda-language.sock` |
 
 ## 3. `4003x` — Phase 3: Decide (Loop Reasoning, Engine Inference & Forge Training)
 
 | Port | Proto | Service | Repo | Transport / Posture |
 | :---: | :---: | :--- | :--- | :--- |
-| **`40030`** | TCP | `ooda-engine` | `openOODA-core/ooda-engine` | Primary ORE / native model inference HTTP & SSE server |
-| **`40031`** | TCP | `ooda-engine` *(mesh worker)* | `openOODA-core/ooda-engine` | Distributed tensor/pipeline worker lane |
-| **`40032`** | TCP | `ooda-forge` | `openOODA-core/ooda-forge` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
-| **`40033`** | TCP | *reserved* (`ooda-loop`) | `openOODA-core/ooda-loop` | Reserved standalone OODA Loop coordinator |
+| **`40030`** | TCP | `ooda-engine` | `openOODA-private/ooda-engine` | Primary ORE / native model inference HTTP & SSE server |
+| **`40031`** | TCP | `ooda-engine` *(mesh worker)* | `openOODA-private/ooda-engine` | Distributed tensor/pipeline worker lane |
+| **`40032`** | TCP | `ooda-forge` | `openOODA-private/ooda-forge` | Training / cart-adaptation telemetry coordinator (`caps` zero-net CLI default) |
+| **`40033`** | TCP | *reserved* (`ooda-loop`) | `openOODA-private/ooda-loop` | Reserved standalone OODA Loop coordinator |
 
 ## 4. `4004x` — Phase 4: Act (Portals, Realms, Settings & Creative Surfaces)
 
 | Port | Proto | Service | Repo | Transport / Posture |
 | :---: | :---: | :--- | :--- | :--- |
-| **`40040`** | TCP | `ooda-portal` | `openOODA-system/ooda-portal` | `127.0.0.1` only; capability-gated desktop/file/URI portal |
-| **`40041`** | TCP | `ooda-realms` | `openOODA-system/ooda-realms` | `127.0.0.1` only; isolated realm/sandbox supervisor |
-| **`40042`** | TCP | `ooda-settings` | `openOODA-system/ooda-settings` | `127.0.0.1` only; declarative system & policy configuration service |
-| **`40043`** | TCP | `ooda-ocode` | `openOODA-apps/ooda-ocode` | `127.0.0.1` only; agentic coding studio local companion endpoint |
-| **`40044`** | TCP | `ooda-frame` | `openOODA-apps/ooda-frame` | `127.0.0.1` only; morphic visual canvas & live media endpoint |
+| **`40040`** | TCP | `ooda-portal` | `openOODA-private/ooda-portal` | `127.0.0.1` only; capability-gated desktop/file/URI portal |
+| **`40041`** | TCP | `ooda-realms` | `openOODA-private/ooda-realms` | `127.0.0.1` only; isolated realm/sandbox supervisor |
+| **`40042`** | TCP | `ooda-settings` | `openOODA-private/ooda-settings` | `127.0.0.1` only; declarative system & policy configuration service |
+| **`40043`** | TCP | `ooda-ocode` | `openOODA-private/ooda-ocode` | `127.0.0.1` only; agentic coding studio local companion endpoint |
+| **`40044`** | TCP | `ooda-frame` | `openOODA-private/ooda-frame` | `127.0.0.1` only; morphic visual canvas & live media endpoint |
 
 ## 5. External Containers (Documented, Not Owned) & Local-Only IPC Law
 

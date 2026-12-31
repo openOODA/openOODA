@@ -2,7 +2,7 @@
 
 ## Central Public Reporting & Scope
 
-All `openOODA-*` component repositories (`@openOODA-core`, `@openOODA-system`, `@openOODA-apps`, `@openOODA-games`) are currently **private**. **This repository (`openOODA/openOODA`) is the sole public entry point for the entire openOODA ecosystem.**
+All product repositories live in the private organization `@openOODA-private`. **This repository (`openOODA/openOODA`) is the sole public entry point for the entire openOODA ecosystem.**
 
 Please report vulnerabilities affecting any component — `ooda-compiler`, `ooda-runtime`, `ooda-standard`, `ooda-kernel`, `ooda-boot`, `ooda-drivers`, `ooda-sign`, `ooda-package`, `catalog`, `install`, applications, or specifications — directly through `openOODA/openOODA`.
 
