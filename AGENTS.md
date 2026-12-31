@@ -32,4 +32,5 @@ Zero-bloat (8..64-line) cards served live by the `ooda` master CLI (`ooda <verb>
 | Organization | Packages | Repos | Members |
 | :--- | :---: | :---: | :--- |
 | **Umbrella** `@openOODA` | `4` + `1` | `5` | `openOODA`, `catalog`, `install`, `website` + `.github` |
-*(Capped to <=36 lines; see repo docs and git history for full details.)*
+Git: Commit & push to https://git.donkey-augmented.ts.net/ (SSH :2222); weekly Tue 06:00 HST sync mirrors to GitHub.
+ooda-package installs default to GitHub; override with OODA_GIT_BASE_URL / OODA_GIT_ALLOW_HOSTS.
