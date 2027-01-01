@@ -1,6 +1,6 @@
-# 08 — `openOODA-system/ore`: Ground-Up From-Scratch OODA Reasoning Engine (ORE)
+# 08 — `openOODA-private/ooda-forge`: Ground-Up From-Scratch OODA Reasoning Engine (ORE)
 
-> Self-contained v1.0 build specification for a dedicated `ore` agent — a human-directed **OODA Reasoning Engine (`ORE`)** for openOODA (not limited to language or any single modality; offloads intelligence and reasoning to a verified local engine on user command). **100% pure openOODA (`.oo`) from day 1**: zero external/gatekept base models and zero Python/PyTorch/external ML frameworks; pure-`.oo` `ore-train` builds the weights and `ooda-inference` runs them.
+> Self-contained v1.0 build specification for a dedicated `ore` agent — a human-directed **OODA Reasoning Engine (`ORE`)** for openOODA (not limited to language or any single modality; offloads intelligence and reasoning to a verified local engine on user command). **100% pure openOODA (`.oo`) from day 1**: zero external/gatekept base models and zero Python/PyTorch/external ML frameworks; pure-`.oo` `ooda-forge` builds the weights and `ooda-engine` runs them.
 
 ## 1. Mission, Lineup & Component Boundary
 
@@ -14,9 +14,9 @@
 
 | Component | Owns | Boundary |
 |---|---|---|
-| `ooda-inference` | Minimal-TCB, TPM2-attested inference, `OOORE1` direct NVMe-to-VRAM streaming, `*.ookv` precomputed KV pages, Multi-GPU Split-KV offload, `GBNF`/`OOCARD1`/`CapReg64` constrained decoding, LoRA hot-swap, `core/media/*` multimodal I/O, and GRPO rollout serving. | Zero training or autograd code inside the production runtime. |
+| `ooda-engine` | Minimal-TCB, TPM2-attested inference, `OOORE1` direct NVMe-to-VRAM streaming, `*.ookv` precomputed KV pages, Multi-GPU Split-KV offload, `GBNF`/`OOCARD1`/`CapReg64` constrained decoding, LoRA hot-swap, `core/media/*` multimodal I/O, and GRPO rollout serving. | Zero training or autograd code inside the production runtime. |
 | `ooda-runtime` (`sat/gpu/*`) + `ooda-standard/hw/gpu/*` | Shared resident VRAM tensor pool (`res:*`, `4096` typed slots up to `16 GiB`, `128 GiB` budget), batched Tensor-Core GEMM (`NT`/`TN`/`NN`), FlashAttention fwd/bwd, Split-KV FlashDecoding, fused layer fwd/bwd kernels, 3D-RoPE, strict 2-bit IFC attention masking, BF16/FP16 mixed precision, dual STE `1.58-bit`/`Int4` kernels, GPU AdamW, timeline fences, and multi-GPU AllReduce. | **Full CUDA PTX + Vulkan SPIR-V parity** for both inference and training (`starjammer` RX 7900 XTX 24 GB trains and serves alongside NVIDIA nodes). |
-| `openOODA-system/ore` (`ore-train`) | Pure-`.oo` standalone repo (`core/tok/*`, `core/corpus/*`, `core/train/*`, `core/rl/*`, `core/export/*`) obeying the Power-of-2 Shape Ladder (`<= 256` lines/page). | Kept standalone (not in `catalog`/`ooda-package`) until `v1.0` models ship; validated by staged silicon gating (`BF16 K=1` -> `K=1..4` -> `1.58-bit` vs `Int4` QAT -> `IFC`) and finite-difference gradient parity (`max |analytic - numeric| < 1e-4`). |
+| `openOODA-private/ooda-forge` (`ooda-forge`) | Pure-`.oo` standalone repo (`core/tok/*`, `core/corpus/*`, `core/train/*`, `core/rl/*`, `core/export/*`) obeying the Power-of-2 Shape Ladder (`<= 256` lines/page). | Kept standalone (not in `catalog`/`ooda-package`) until `v1.0` models ship; validated by staged silicon gating (`BF16 K=1` -> `K=1..4` -> `1.58-bit` vs `Int4` QAT -> `IFC`) and finite-difference gradient parity (`max |analytic - numeric| < 1e-4`). |
 
 ## 2. Five Blue Ocean Architectural Pillars & ERRC Canvas
 
@@ -33,7 +33,7 @@
 | **Eliminate** | Python/PyTorch/HuggingFace bloat; gatekept weights & alignment lecturing; 256K web vocabs; PTQ quality cliffs; unstructured JSON tool-calling & hallucinated flags; train/serve skew. |
 | **Reduce** | VRAM by `5–10x` (quantization-native + recurrent depth); context prefill latency to ~0 (`*.ookv` + `OOORE1` NVMe-to-VRAM streaming); human RLHF labeling to ~0 (compiler + 8-hat + `with_cap` + exact STEM self-play). |
 | **Raise** | Prompt-injection & exfiltration resistance (probabilistic -> structural 2-bit IFC-Attention + secret logit zeroing); code/OS correctness (grammatically valid + compiler/8-hat/leak-checked); intelligence-per-GB (recurrent `FuelCap` depth); auditability (PQC-signed reproducible lineage + `Blackbox` replay). |
-| **Create** | Capability-Algebra Cognition; Structural IFC-Attention & Secret Non-Interference; Elastic `FuelCap` Depth; Zero-Retrain BLAKE3 `*.ookv` Hippocampus; Single-Binary Portable Trainer (`ore-train`); Single-VRAM Adversarial Hat-Swapping. |
+| **Create** | Capability-Algebra Cognition; Structural IFC-Attention & Secret Non-Interference; Elastic `FuelCap` Depth; Zero-Retrain BLAKE3 `*.ookv` Hippocampus; Single-Binary Portable Trainer (`ooda-forge`); Single-VRAM Adversarial Hat-Swapping. |
 
 ## 3. Context Window Tiers & Multi-GPU Split-KV Offload
 
@@ -61,7 +61,7 @@ Baked directly into `<orient>` / `<decide>` reasoning traces and GRPO reward fun
 
 ## 5. Seven Force-Multiplier Upgrades
 
-1. **Multi-Token Prediction (MTP, 2–4 heads):** Baked into pretraining for stronger multi-step planning and 2x–3x built-in self-speculative decoding in `ooda-inference`.
+1. **Multi-Token Prediction (MTP, 2–4 heads):** Baked into pretraining for stronger multi-step planning and 2x–3x built-in self-speculative decoding in `ooda-engine`.
 2. **Compiler-Linearized & Repair-Trace Tuples:**
    - `OOCARD1` + capability mask + Academy header (`Logline/Setup/Beats`) -> full `<= 256`-line `.oo` page
    - Broken `.oo` page + `ooda-compiler`/`ooda-verify` JSON -> minimal patch
@@ -92,9 +92,9 @@ Baked directly into `<orient>` / `<decide>` reasoning traces and GRPO reward fun
   - Synthetic multimodal ground truth rendered directly by `ooda-2d`, `ooda-3d`, `ooda-compositor`, `ooda-capella`, and `ooda-studio` (UI/3D/circuit/audio/music <-> exact `.oo` code + action traces).
 - **Engine C — Cognitive Framework Baking:** Stage 2 structured `<observe>/<orient>/<decide>/<act>` traces + Stage 3 hard verifiable GRPO rewards for Zero Trust, First Principles, Systems Design, and Blue Ocean (ERRC).
 
-- **Stage 1 — Foundation Pretraining (`K=1..2`, `4K` context):** Broad English, STEM, permissive code, openOODA corpus, and Wave 0 procedural multimodal text (~30B–100B tokens via pure-`.oo` `ore-train`).
+- **Stage 1 — Foundation Pretraining (`K=1..2`, `4K` context):** Broad English, STEM, permissive code, openOODA corpus, and Wave 0 procedural multimodal text (~30B–100B tokens via pure-`.oo` `ooda-forge`).
 - **Stage 2 — Textbook, STEM Annealing & Context Extension (`K=1..8`, `32K` -> `512K`–`2M`):** LR cooldown upsampling OpenStax/LibreTexts, `Cosmopedia-v2`, `FineMath`, openOODA Academy pages, compiler repair traces, and structured OODA traces (~5B–15B tokens).
-- **Stage 3 — Multi-Domain Verifiable GRPO Self-Play (`ooda-inference` rollouts + `ore-train` updates):** `.oo`/OS tasks (`ooda-compiler` + `ooda-verify` + `with_cap` chaos gym), STEM problems (pure-`.oo` `ooda-standard/core/math/exact/*` + `core/science/phys/*` + optional Lean 4), Zero-Trust prompt-injection defense (`UNTRUSTED`), and ERRC Blue Ocean architecture tasks.
+- **Stage 3 — Multi-Domain Verifiable GRPO Self-Play (`ooda-engine` rollouts + `ooda-forge` updates):** `.oo`/OS tasks (`ooda-compiler` + `ooda-verify` + `with_cap` chaos gym), STEM problems (pure-`.oo` `ooda-standard/core/math/exact/*` + `core/science/phys/*` + optional Lean 4), Zero-Trust prompt-injection defense (`UNTRUSTED`), and ERRC Blue Ocean architecture tasks.
 
 ## 7. Multimodal-Native From Step 0 + Staged Waves (`0`–`3`)
 
@@ -113,17 +113,17 @@ Single `ore` transformer backbone + two lightweight modality codecs (~20M–150M
 ## 8. Compute Split, Staged Silicon Gating, Verification & Release
 
 - **Staged Silicon Activation Gate (`~10M` smoke model on `ringmaster`):** Flip on one novel mechanism at a time before launching `ore-nano`: `BF16 K=1` -> `K=1..4` recurrence -> `1.58-bit/Int4` QAT -> `2-bit IFC` attention masks (each passing `max |analytic - numeric| < 1e-4` finite-difference gradient parity).
-- **Colab GPUs:** Heavy Stage 1–3 pretraining, multimodal Waves `M1`–`M3`, and large GRPO waves running the self-contained pure-`.oo` `ore-train` binary (`libcuda.so.1`/`libvulkan.so.1` only — zero Python/pip/conda; preemption-safe private HF checkpoints).
+- **Colab GPUs:** Heavy Stage 1–3 pretraining, multimodal Waves `M1`–`M3`, and large GRPO waves running the self-contained pure-`.oo` `ooda-forge` binary (`libcuda.so.1`/`libvulkan.so.1` only — zero Python/pip/conda; preemption-safe private HF checkpoints).
 - **Homelab Fleet:** `ringmaster` (2x RTX 4060 Ti 16 GB), `spotlight` (2x RTX 4060 Ti 16 GB), `starjammer` (RX 7900 XTX 24 GB + 125 GB RAM — full Vulkan SPIR-V train/serve parity), `zebes` (RTX 3060 12 GB) for `ore-nano`, synthetic corpus generation, `ooda-compiler`/`ooda-verify` RL verifier farm, LoRA adapters, Ultra `2M` Split-KV serving, and overnight OS-delta refreshes.
 - **Reproducible Lineage, Visibility & Signing:** `openOODA/ore-corpus` and `openOODA/ooda-bench` stay **PRIVATE**. Every checkpoint records a BLAKE3 training lineage ledger (corpus shard hashes, seed, verifier ledger). Final Apache-2.0 `OOORE1` releases (plus optional GGUF export) are signed via `ooda-sign` (`ML-DSA-87` + `SLH-DSA-SHAKE-256`) and published to `openOODA/ore-{nano,core,hats}`.
 
 ## 9. Zero-Trust Continual Improvement Loop
 
-Owning every layer of the stack (`ooda-runtime`, `Blackbox` `.oot` traces, `ooda-database`, `ooda-sign`, `ooda-inference`, and `ore-train`) enables continual improvement without catastrophic forgetting, secret leakage, or prompt-injection poisoning:
+Owning every layer of the stack (`ooda-runtime`, `Blackbox` `.oot` traces, `ooda-database`, `ooda-sign`, `ooda-engine`, and `ooda-forge`) enables continual improvement without catastrophic forgetting, secret leakage, or prompt-injection poisoning:
 
 - **Three-Speed Learning (Zero Catastrophic Forgetting):**
   - **Fast (`0 ms`, zero weight edits):** BLAKE3-indexed `*.ookv` episodic/repo KV memory in `ooda-database`, auto-invalidated on file/card mutation.
-  - **Medium (idle-GPU / nightly, `<1 ms` swap):** Frozen base `OOORE1` + verifier-gated `*.oolora` adapters (`~8–32 MB`) trained by `ore evolve` via LoRA SFT + `with_cap` GRPO over verified `.oot` failure->fix traces mixed with a `~20%` golden replay buffer, hot-swapped atomically into `ooda-inference`.
+  - **Medium (idle-GPU / nightly, `<1 ms` swap):** Frozen base `OOORE1` + verifier-gated `*.oolora` adapters (`~8–32 MB`) trained by `ore evolve` via LoRA SFT + `with_cap` GRPO over verified `.oot` failure->fix traces mixed with a `~20%` golden replay buffer, hot-swapped atomically into `ooda-engine`.
   - **Slow (periodic consolidation):** Distill/merge proven adapters into a new QAT `OOORE1` minor checkpoint (`v1.x -> v1.(x+1)`), PQC-signed via `ooda-sign` (`ML-DSA-87` + `SLH-DSA-SHAKE-256`).
 - **2-Bit IFC Anti-Poisoning & Anti-Leak Scrubbing:** Any `.oot` trace span carrying `SECRET (11)` or unverified `UNTRUSTED (10)` provenance is mathematically stripped/excluded before entering `ooda-database`'s `experience_log` — secrets cannot enter weights and untrusted input cannot poison training.
 - **4-Gate Jailed Promotion & Auto-Rollback Ledger:** No `*.oolora` or base roll-up activates unless it passes inside a jailed `with_cap` sandbox:

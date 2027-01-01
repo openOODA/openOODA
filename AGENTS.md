@@ -46,9 +46,9 @@ They are not git organizations. `openOODA-core`, `openOODA-system`, `openOODA-ap
 | **`@games`** | `6` packages | `ooda-capella`, `ooda-corsair`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel` (`ooda-simulation` stays in `@core`) |
 
 **Fleet Census**: `69` active product packages (`16` core + `29` system + `18` apps + `6` games),
-all in `openOODA-private`, including `ooda-ocode` and not `ooda-code`. Plus `4` retired product
-repos still present (`ooda-2d`, `ooda-3d`, `ooda-4d`, `ooda-interface`) and `1` private `.github`
-= `74` private repos. Plus `5` public repos = `79` repos in the two live organizations.
+all in `openOODA-private`, including `ooda-ocode` and not `ooda-code`. Plus `1` archived product
+repo (`ooda-interface`) and `2` private org repos (`.github`, `.profile`)
+= `72` private repos. Plus `5` public repos (plus `.profile`) = `77` product/org repos.
 
 ## Spine (`ooda-bus`) vs. Brainstem (`ooda-bridge`) Architectural Law
 
