@@ -1,6 +1,6 @@
 # layers.md — 2 Git Organizations and 4 Package Groups (`ooda layers`)
 
-1. **Public org `@openOODA` (`5` repos)**: `openOODA`, `catalog`, `install`, `website`, `.github`. Governance, signed catalog, release hub, and website. Primary git is Tailscale Forgejo (`git.donkey-augmented.ts.net`, SSH port 2222). GitHub is the Tuesday mirror.
+1. **Public org `@openOODA` (`5` repos)**: `openOODA`, `catalog`, `install`, `website`, `.github`. Governance, signed catalog, release hub, and website. Primary git is the configured `origin` remote. GitHub is the Tuesday mirror.
 2. **Private org `@openOODA-private`**: every product repository. `@core`, `@system`, `@apps`, and `@games` are package groups in this org. They are not git organizations. `openOODA-core`, `openOODA-system`, `openOODA-apps`, and `openOODA-games` are retired and each contain only a `.github` profile.
 3. **`@core` (Toolchain, Runtime, AI, Engine & Signing — `16` Packages)**:
    - Toolchain & Brainstem (`8`): `ooda`, `ooda-compiler`, `ooda-runtime` (`libooda-runtime*.a`), `ooda-standard`, `ooda-package`, `ooda-language` (LSP), `ooda-bridge` (**Brainstem / Blood-Brain Barrier**: MCP, AI, containers `ollama:11434`/`comfyui:8188`/`invokeai:9091`, mesh/SSH, `IFC 0..3`), `ooda-verify` (8-hat verifier).

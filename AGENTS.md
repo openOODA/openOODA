@@ -3,8 +3,8 @@
 Canonical governance root of the openOODA capability-secured computing stack (zero ambient
 authority, single-cycle 64-bit `CapReg64` hardware/software capabilities). This repository is
 the constitution: it holds the 9 canonical Quick Cards (`cards/`), the docs semver (`VERSION`),
-and the 2-organization census. Product source lives in `openOODA-private`. Tailscale Forgejo
-(`git.donkey-augmented.ts.net`, SSH port 2222) is the primary git server. GitHub is a one-way
+and the 2-organization census. Product source lives in `openOODA-private`. The configured `origin` remote
+is the primary git server. GitHub is a one-way
 Tuesday mirror.
 
 ## Constitutional Root

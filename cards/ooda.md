@@ -1,7 +1,7 @@
 # ooda.md — How to Quickly Build & Adapt openOODA Software (`ooda ooda`)
 
 1. **Find Where Code Belongs (Never Duplicate Repos)**:
-   - Run `ooda about` (lists the 5 canonical organizations) or `ooda search <keyword>` before writing code.
+   - Run `ooda layers` (the two live git organizations) or `ooda search <keyword>` before writing code.
    - Route UI/viewport work to `ooda-frame` (package group `@apps`, `.oot` definitions + `audit-ui`), simulation/game work to `openOODA-private/ooda-simulation` (4 pipelines + `ooda-network` netlock), and original games to package group `@games` (`ooda-capella`, `ooda-island`, `ooda-parcel`, `ooda-ski`, `ooda-voxel`). Coding-agent work goes to `openOODA-private/ooda-ocode`.
    - Add new features as clean subcommands inside the canonical domain binary (`<binary> <subcommand>`), never via `--mode`/`--persona` flags or symlinks.
 
