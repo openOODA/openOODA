@@ -18,7 +18,7 @@ and `openOODA/catalog` (`core/cat_targets.oo`, `index`, `layers/*/*/manifest`,
 | **Tier 1 — First-Class Cross-Platform** | `openooda,linux,windows` | Native `x86_64-openooda` ELF64, static `0 NEEDED`/`0 INTERP` `x86_64-linux` ELF64 (Fedora & GNOME OS), and `x86_64-w64-mingw32` PE32+ `.exe` (Windows 11). Public Windows releases use `--deterministic` (not `--morph-stealth`) to avoid SmartScreen/Defender false positives, signed with Cat-5 `ooda-sign` + SPDX/CBOM. |
 | **Tier 2 — Linux + openOODA Native** | `openooda,linux` | Native `x86_64-openooda` ELF64 and static `0 NEEDED`/`0 INTERP` `x86_64-linux` ELF64 (Fedora & GNOME OS). No Windows `.exe` target. |
 | **Tier 3 — openOODA OS Internals** | `openooda` *(+ `tier=os-internal`)* | Bare-metal OS kernel, bootloader, drivers, init, bus, and desktop shell. Not published as Fedora, GNOME OS, or Windows 11 user packages. Makefiles retain `--target x86_64-linux` strictly for host CI unit tests. |
-| **Meta / Registry / Docs** | *(varies)* | `openOODA` (spec & roadmap), `catalog` (`openooda,linux,windows` registry CLI), `website` (docs & download portal). |
+| **Meta / Registry / Docs** | *(varies)* | `openOODA` (spec & governance), `catalog` (`openooda,linux,windows` registry CLI), `website` (docs & download portal). |
 
 ---
 

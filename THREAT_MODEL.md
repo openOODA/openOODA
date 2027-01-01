@@ -1,6 +1,6 @@
 # openOODA Threat Model
 
-This document defines what openOODA is engineered to defeat, what it explicitly assumes, and where security boundaries lie. Detailed architecture and active hardening milestones live in [`ROADMAP.md`](ROADMAP.md) and [`cards/security.md`](cards/security.md).
+This document defines what openOODA is engineered to defeat, what it explicitly assumes, and where security boundaries lie. Detailed architecture and security controls live in [`spec/`](spec/01-lexical.md) and [`cards/security.md`](cards/security.md).
 
 ## Public Feedback Routing
 
@@ -38,4 +38,4 @@ Security depends on clear boundaries. openOODA **assumes** and treats the follow
 2. **Hosted OS Kernel Integrity (Non-Native Builds):** When running openOODA apps hosted on Linux or Windows instead of native `ooda-os`, binaries enforce self-imposed runtime containers (Linux Landlock + seccomp + `PR_SET_DUMPABLE=0`; Windows JobObject/RestrictedToken) and compile-time function-level OCAPs, while host kernel compromises sit below that boundary.
 3. **Physical Possession & Invasive Hardware Attacks:** Decapping chips, laser fault injection, or unencrypted bus probing on systems without SME/SEV/TME/MKTME or physical tamper controls.
 4. **Authorized Operator Intent / Misconfiguration:** An operator intentionally granting an overly broad capability bundle (`FsWriteCap`, `NetCap`, `RawPtrCap`) or running an `unsafe` / `extern "C"` boundary without sandboxing.
-5. **Pre-1.0 Clean-Break Evolution:** While openOODA is in `0.x` active hardening (`ROADMAP.md`), language/syscall ABIs evolve with clean breaks prior to `1.0` freeze.
+5. **Pre-1.0 Clean-Break Evolution:** While openOODA is in `0.x` active hardening, language/syscall ABIs evolve with clean breaks prior to `1.0` freeze.

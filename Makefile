@@ -36,7 +36,7 @@ link-law:
 check: file-law link-law
 	@set -e; \
 	mandatory="AGENTS.md README.md VERSION Makefile cards"; \
-	companions="LICENSE LEGACY.md ROADMAP.md SECURITY.md THREAT_MODEL.md TRADEMARKS.md spec"; \
+	companions="LICENSE LEGACY.md SECURITY.md THREAT_MODEL.md TRADEMARKS.md spec"; \
 	for e in $$mandatory .gitattributes .gitignore; do \
 		test -e "$$e" || { echo "ERR missing governance root entry $$e"; exit 1; }; \
 	done; \

@@ -10,7 +10,7 @@ Public specification, governance, quick cards, threat model, and community issue
 ## Quickstart
 - **Cards**: [`ooda`](cards/ooda.md) · [`layers`](cards/layers.md) · [`spec`](cards/spec.md) · [`rules`](cards/rules.md)
 - [`ui`](cards/ui.md) · [`security`](cards/security.md) · [`privacy`](cards/privacy.md) · [`defense`](cards/defense.md) · [`ports`](cards/ports.md)
-- **Specs**: [`01-lexical.md`](spec/01-lexical.md) · [`ROADMAP.md`](ROADMAP.md) · [`SECURITY.md`](SECURITY.md)
+- **Specs**: [`01-lexical.md`](spec/01-lexical.md) · [`SECURITY.md`](SECURITY.md)
 
 ## Verify, Targets & Security
 ```sh

@@ -10,7 +10,7 @@ Tuesday mirror.
 ## Constitutional Root
 
 This docs repository holds `AGENTS.md`, `README.md`, `VERSION`, `Makefile`, `LICENSE`, `LEGACY.md`,
-[`ROADMAP.md`](ROADMAP.md), `SECURITY.md`, `THREAT_MODEL.md`, `TRADEMARKS.md`, `cards/`, and
+`SECURITY.md`, `THREAT_MODEL.md`, `TRADEMARKS.md`, `cards/`, and
 [`spec/`](spec/01-lexical.md). It does not build a binary. Product repos keep the 8-entry blueprint
 (`AGENTS.md`, `README.md`, `Makefile`, `ooda.pkg`, `anchor.oo`, `cli/`, `core/`, `tests/`).
 
